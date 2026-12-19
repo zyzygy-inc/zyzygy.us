@@ -25,6 +25,19 @@ a{color:#3d348b}
 .song details{margin-top:10px;font-family:system-ui,sans-serif;font-size:.95rem}
 .song summary{cursor:pointer;color:#3d348b;font-weight:600}
 .lyrics{white-space:pre-wrap;font-family:Georgia,"Times New Roman",serif;font-size:1rem;line-height:1.45;margin:10px 0 0;padding:10px 12px;background:#fbf7ef;border-radius:8px;overflow:auto}
+
+.playlist h2{margin:0}
+.count{color:#6b7280;font-weight:normal}
+.pl-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.playall{background:#f0a202;color:#1f2a44;font:bold 1.05rem system-ui,sans-serif;border:0;border-radius:999px;padding:12px 20px;cursor:pointer;box-shadow:0 3px 0 #b87a00;min-width:130px}
+.playall[aria-pressed="true"]{background:#3d348b;color:#fff;box-shadow:0 3px 0 #26205c}
+.playall:focus-visible{outline:3px solid #5b4fcf;outline-offset:2px}
+.pl-desc{margin:2px 0 6px;font-size:1rem;color:#1f2a44}
+.status{font-family:system-ui,sans-serif;font-size:.9rem;color:#4b5563;margin:4px 0 10px}
+.song .num{color:#6b7280;font-weight:normal;margin-right:4px}
+.song.now{background:#fff6df;border-radius:10px;padding-left:10px;padding-right:10px;outline:2px solid #f0a202}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;font-family:system-ui,sans-serif}
+.jump a{background:#fff;border:2px solid #e3d9c3;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -33,85 +46,15 @@ a{color:#3d348b}
 <img class="icon" src="gjb-icon.png" alt="Great Job Buddy app icon: a robot and a dinosaur cheering around a gold star">
 <div class="stars">★ ★ ★</div>
 <h1>Dance party songs: a thank-you for testing</h1>
-<p class="intro">These are the songs from the buddies' dance party in the app. We're sharing them here as a special thank-you for helping us test. Tap Lyrics under a song to read the words.</p>
-<div class="card" id="songs">
-<div class="song">
-<p class="title">Movie Night</p>
-<audio controls preload="none" src="songs/01-movie-night.mp3"><source src="songs/01-movie-night.mp3" type="audio/mpeg"></audio>
-<details>
-<summary>Lyrics</summary>
-<pre class="lyrics">[Intro]
-Lights go low, the room gets dark
-Pip the penguin says, &quot;Let&#x27;s start!&quot;
-Grab a blanket, grab a seat
-Movie night! It&#x27;s your big treat!
-
-[Verse 1]
-You picked up your toys, every single one
-Blocks in the bin, now the job is done
-Cars on the shelf, books in a stack
-Pip gives a cheer and a happy flap!
-
-[Pre-Chorus]
-Pillows on the floor
-Popcorn in a bowl
-Shh, shh, here it goes
-Let the movie roll!
-
-[Chorus]
-Movie night! Movie night!
-Dim the lights and hold on tight!
-Toy Story, Frozen, Finding Nemo too
-Great job, buddy, this one&#x27;s for you!
-
-[Verse 2]
-Should we watch Moana sail the sea?
-The Wild Robot? Or Cars, zoom, whee!
-Zootopia, Encanto, Paddington Bear
-Pick your favorite, wave it in the air!
-
-[Pre-Chorus]
-Pillows on the floor
-Popcorn in a bowl
-Shh, shh, here it goes
-Let the movie roll!
-
-[Chorus]
-Movie night! Movie night!
-Dim the lights and hold on tight!
-Toy Story, Frozen, Finding Nemo too
-Great job, buddy, this one&#x27;s for you!
-
-[Bridge]
-The whole room is a theater now
-Pip takes a little penguin bow
-The couch is the very front row seat
-Wiggle your toes and tap your feet!
-
-[Break]
-Here it comes, up, up, up...
-Three, two, one...
-Roll the film!
-Lights! Camera! Movie night!
-
-[Final Chorus]
-Movie night! Movie night!
-Dim the lights and hold on tight!
-Toy Story, Frozen, Finding Nemo too
-Great job, buddy, this one&#x27;s for you!
-Movie night! Movie night!
-You cleaned up, and you did it right!
-Snuggle up with Pip, the show&#x27;s brand new
-Great job, buddy, this one&#x27;s for you!
-
-[Outro]
-The credits roll, the night was bright
-Great job, buddy... movie night!
-</pre>
-</details>
-</div>
-<div class="song">
-<p class="title">Treats for Santa</p>
+<p class="intro">These are the songs from the buddies' dance party in the app, grouped into the same playlists as the app. We're sharing them here as a special thank-you for helping us test. Tap <b>Play all</b> to hear a whole playlist, one song after another, or play any song by itself. Tap Lyrics under a song to read the words.</p>
+<nav class="jump" aria-label="Playlists"><a href="#pl-christmas">🎄 Christmas</a><a href="#pl-hanukkah">🕎 Hanukkah</a><a href="#pl-quiet-feet">🧭 Adventure Quiet Feet</a><a href="#pl-kindness">💛 Kindness Songs</a><a href="#pl-chores">🧹 Chore Songs</a><a href="#pl-rewards">🎁 Rewards</a><a href="#pl-more">More songs</a></nav>
+<section class="card playlist" id="pl-christmas" data-playlist="christmas">
+<div class="pl-head"><h2>🎄 Christmas <span class="count">(6)</span></h2>
+<button type="button" class="playall" data-playall="christmas" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">Fun songs to light up the season.</p>
+<p class="status" data-status="christmas" aria-live="polite">Tap Play all to hear all 6 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Treats for Santa</p>
 <audio controls preload="none" src="songs/02-treats-for-santa.mp3"><source src="songs/02-treats-for-santa.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
@@ -163,43 +106,8 @@ Merry Christmas, crunchy and sweet!
 </pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Santa&#x27;s Jazzy Jam</p>
-<audio controls preload="none" src="songs/03-santas-jazzy-jam.mp3"><source src="songs/03-santas-jazzy-jam.mp3" type="audio/mpeg"></audio>
-<details>
-<summary>Lyrics</summary>
-<pre class="lyrics">Requested on owner call, Dec 4 2026
-
-[Intro]
-Snap, snap, swing it low
-Santa&#x27;s here, let&#x27;s go, go, go!
-
-[Verse 1]
-Santa taps his shiny boots
-Horns go doo-wop, toot-toot-toot
-Cassandra swishes left and right
-Tail in time on Christmas night!
-
-[Chorus]
-Swing, swing, Santa&#x27;s jazzy jam!
-Clap your hands, bam, bam, bam!
-Shimmy, shake and spin around
-Christmas has a jazzy sound!
-
-[Bridge]
-Scoo-bee-doo, ho, ho, ho!
-Swish that tail, nice and slow
-Step, step, slide and freeze
-Cassandra bows, &quot;One more, please!&quot;
-
-[Outro]
-Swing, swing, Santa&#x27;s jazzy jam!
-Great job dancing! Bam, bam, BAM!
-</pre>
-</details>
-</div>
-<div class="song">
-<p class="title">Cookie Crew</p>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> Cookie Crew</p>
 <audio controls preload="none" src="songs/04-cookie-crew.mp3"><source src="songs/04-cookie-crew.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
@@ -235,8 +143,8 @@ A Christmas smile from me to you!
 </pre>
 </details>
 </div>
-<div class="song">
-<p class="title">It&#x27;s Christmas!</p>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> It&#x27;s Christmas!</p>
 <audio controls preload="none" src="songs/05-its-christmas.mp3"><source src="songs/05-its-christmas.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
@@ -342,859 +250,902 @@ Everybody shout, Merry Christmas!
 </pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Shiny Bright Teeth</p>
-<audio controls preload="none" src="songs/06-shiny-bright-teeth.mp3"><source src="songs/06-shiny-bright-teeth.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Santa&#x27;s Jazzy Jam</p>
+<audio controls preload="none" src="songs/03-santas-jazzy-jam.mp3"><source src="songs/03-santas-jazzy-jam.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
-<pre class="lyrics">[Intro]
-Doo-bee-doo, doo-bee-day
-Cassie&#x27;s here to swing and play!
+<pre class="lyrics">Requested on owner call, Dec 4 2026
+
+[Intro]
+Snap, snap, swing it low
+Santa&#x27;s here, let&#x27;s go, go, go!
 
 [Verse 1]
-Fluffy fur of bluey gray
-Cassandra purrs, &quot;Let&#x27;s start the day!&quot;
-Grab your brush and squeeze the paste
-Just a dab, don&#x27;t let it waste
+Santa taps his shiny boots
+Horns go doo-wop, toot-toot-toot
+Cassandra swishes left and right
+Tail in time on Christmas night!
 
 [Chorus]
-Shiny, shiny bright teeth!
-Shiny, shiny bright teeth!
-Brush up top and down below
-Cassie cheers, &quot;Way to go!&quot;
-Shiny, shiny bright teeth!
-Great job, your smile&#x27;s a treat!
-
-[Verse 2]
-Tiny circles, front and back
-Every tooth, stay on track
-Count to ten and swish it out
-Catsandra gives a happy shout!
-
-[Chorus]
-Shiny, shiny bright teeth!
-Shiny, shiny bright teeth!
-Brush up top and down below
-Cassie cheers, &quot;Way to go!&quot;
-Shiny, shiny bright teeth!
-Great job, your smile&#x27;s a treat!
+Swing, swing, Santa&#x27;s jazzy jam!
+Clap your hands, bam, bam, bam!
+Shimmy, shake and spin around
+Christmas has a jazzy sound!
 
 [Bridge]
-Cassie has her own website
-Lots of fans think she&#x27;s just right
-But today the star is you
-Shiny teeth, so clean and new!
-
-[Scat Break]
-Brush-a-bop, swish-a-bop, doo-wah-dee
-Shiny teeth for you and me!
-Brush-a-bop, swish-a-bop, doo-wah-day
-Cassie says, &quot;Hip, hip, hooray!&quot;
-
-[Final Chorus]
-Shiny, shiny bright teeth!
-Shiny, shiny bright teeth!
-Brush up top and down below
-Cassie cheers, &quot;Way to go!&quot;
-Shiny, shiny bright teeth!
-Great job, your smile&#x27;s a treat!
+Scoo-bee-doo, ho, ho, ho!
+Swish that tail, nice and slow
+Step, step, slide and freeze
+Cassandra bows, &quot;One more, please!&quot;
 
 [Outro]
-Cassie purrs, &quot;You did great!&quot;
-Shiny teeth, let&#x27;s celebrate!
+Swing, swing, Santa&#x27;s jazzy jam!
+Great job dancing! Bam, bam, BAM!
 </pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Mama&#x27;s Big Helper</p>
-<audio controls preload="none" src="songs/07-mamas-big-helper.mp3"><source src="songs/07-mamas-big-helper.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="5">
+<p class="title"><span class="num">5.</span> Bruce's Space Christmas</p>
+<audio controls preload="none" src="songs/bruces-space-christmas.mp3"><source src="songs/bruces-space-christmas.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Soft and slow, here we go
-Here comes Rory, nice and low
+Three, two, one, blast off tonight!
+Bruce is zooming into starry light!
 
 [Verse 1]
-Mama had her hands full
-With the baby in her arms
-So I grabbed a clean new diaper
-And I sang to keep him calm
-Rory padded in so softly
-So gentle and so bright
-He purred, &quot;Great job, big brother!
-You&#x27;re helping Mama right!&quot;
-
-[Pre-Chorus]
-Little hands can do big things
-Big hearts can carry more
-
-[Chorus]
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too
-Holding hands and drying tears
-There&#x27;s nothing you can&#x27;t do
-When the house gets loud and busy
-You&#x27;re the one who comes on through
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too!
+Bruce packs his rocket nice and neat,
+With Christmas trees and cookies sweet!
+His two eye stalks wiggle with glee,
+Time for a Space Christmas spree!
 
 [Verse 2]
-My little brother stumbled
-And he bumped his little knee
-I gave him a big hug
-And said, &quot;Come sit here with me&quot;
-I read him his favorite story
-&#x27;Til he smiled from ear to ear
-Rory gave a happy purr
-The sweetest sound to hear
-
-[Pre-Chorus]
-Little hands can do big things
-Big hearts can carry more
+First stop, a planet with dusty ground,
+Bruce plants a tree with lights all around!
+He hands out cookies, warm and sweet,
+His alien friends dance on their feet!
 
 [Chorus]
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too
-Holding hands and drying tears
-There&#x27;s nothing you can&#x27;t do
-When the house gets loud and busy
-You&#x27;re the one who comes on through
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too!
+Zoom, Bruce, zoom from star to star!
+Spreading Christmas cheer near and far!
+A tree on each planet, cookies to share,
+Happy Space Christmas everywhere!
+
+[Verse 3]
+Next stop, a planet with big shiny rings,
+Bruce brings a tree while everyone sings!
+He shares his cookies, yum, yum, yum,
+His alien friends all clap and hum!
+
+[Verse 4]
+Then to a planet all sparkly with ice,
+Bruce sets up a tree, it looks so nice!
+Cookies for all, they giggle and cheer,
+Bruce brings the happiest time of year!
 
 [Bridge]
-At the end of a long, long day
-Mama tucked me in so tight
-She said, &quot;Thank you for your help today,
-You made everything all right&quot;
-And Rory whispered, soft and low
-&quot;Great job, big brother, you know&quot;
+Two eye stalks peek out into space,
+Putting big smiles on every face!
+From planet to planet, way up high,
+Sharing Christmas across the sky!
 
 [Final Chorus]
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too
-Holding hands and drying tears
-There&#x27;s nothing you can&#x27;t do
-When the house gets loud and busy
-You&#x27;re the one who comes on through
-You&#x27;re Mama&#x27;s big helper
-And a great big brother too!
+Zoom, Bruce, zoom from star to star!
+Spreading Christmas cheer near and far!
+A tree on each planet, cookies to share,
+Happy Space Christmas everywhere!
 
 [Outro]
-Soft and slow, here we go
-Great job, helper, way to go
-</pre>
+Way to go, Bruce, you did so great!
+Cookies and trees to celebrate!
+Waving to friends out in the night,
+Merry Space Christmas, shining bright!</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Silly Domino</p>
-<audio controls preload="none" src="songs/08-silly-domino.mp3"><source src="songs/08-silly-domino.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="6">
+<p class="title"><span class="num">6.</span> Domino and Flashlight's Sleigh Ride</p>
+<audio controls preload="none" src="songs/the-sleigh-ride.mp3"><source src="songs/the-sleigh-ride.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-One, two, three, four!
-Silly, silly, here comes more!
+Jingle bells ring in the winter night!
+Domino and Flashlight, ready to ride!
 
 [Verse 1]
-Domino hid behind the chair
-Peek-a-boo! Surprise! Right there!
-Wiggle whiskers, twitch that nose
-Everybody laughs, here it goes!
-
-[Pre-Chorus]
-Giggle, giggle, hee, hee, hee
-Silly&#x27;s fun for you and me!
-
-[Chorus]
-Silly Domino! Silly Domino!
-Tickle, giggle, here we go!
-Kind and funny, that&#x27;s the way
-You made everybody laugh today!
-Silly Domino! (Hey!) Silly Domino! (Hey!)
-Great job being silly, yo!
+Domino says, &quot;Hey, come tonight!
+Let&#x27;s take a sleigh ride by starlight!&quot;
+Flashlight purrs and starts to glow,
+&quot;Yes! Let&#x27;s ride out through the snow!&quot;
 
 [Verse 2]
-You made a funny face at Dad
-He laughed so hard, it made him glad
-A gentle tickle, soft and light
-Domino purrs, &quot;You did it right!&quot;
-
-[Pre-Chorus]
-Giggle, giggle, hee, hee, hee
-Silly&#x27;s fun for you and me!
+Stars shine down from the winter sky,
+Soft snow falls and drifts on by.
+Tall trees glow with Christmas lights,
+Someone hung them up so bright!
+A little squirrel waves with glee,
+What a pretty sight to see!
 
 [Chorus]
-Silly Domino! Silly Domino!
-Tickle, giggle, here we go!
-Kind and funny, that&#x27;s the way
-You made everybody laugh today!
-Silly Domino! (Hey!) Silly Domino! (Hey!)
-Great job being silly, yo!
+Ride, ride, ride through the winter night!
+Domino and Flashlight, shining bright!
+Sleigh bells ring, we&#x27;re on our way,
+Hooray, hooray for Christmas Day!
+
+[Verse 3]
+Up ahead along the way,
+There is Santa by his sleigh!
+Oh no, his sleigh is broken down,
+Stuck right there upon the ground.
+They try to fix it, left and right,
+Flashlight shines a helpful light!
+Domino tugs with all his might,
+Still it just won&#x27;t work tonight!
+
+[Verse 4]
+They both say, &quot;Please take our sleigh!
+You can use it right away!&quot;
+Santa asks, &quot;Will you come too?&quot;
+&quot;Yes!&quot; they cheer, &quot;We&#x27;ll ride with you!&quot;
 
 [Bridge]
-Silly is kind, silly is sweet
-Never mean and never rough
-If a friend says, &quot;Stop, that&#x27;s enough&quot;
-We stop and smile, that&#x27;s the stuff!
-Domino chased that tail around
-Round and round, then plop! Fell down!
-Everybody laughed, hooray!
-Then jumped right up to play!
-
-[Guitar Break]
-Hee, hee! Ha, ha!
-Tickle, tickle, ta-da!
+Up and over rooftops high,
+Zooming through the starry sky!
+Domino passes gifts with care,
+Flashlight shines a bright beam there!
+Presents left for every kid,
+What a great job they all did!
 
 [Final Chorus]
-Silly Domino! Silly Domino!
-Tickle, giggle, here we go!
-Kind and funny, that&#x27;s the way
-You made everybody laugh today!
-Silly Domino! (Hey!) Silly Domino! (Hey!)
-Great job being silly, yo!
+Ride, ride, ride through the winter night!
+Domino and Flashlight, shining bright!
+Sleigh bells ring, we&#x27;re on our way,
+Hooray, hooray for Christmas Day!
 
 [Outro]
-Silly, silly, kind and true
-Domino&#x27;s proud of you!
-</pre>
+Two brave cats and Santa too,
+Best Christmas night, all shining true!
+Jingle bells fade in the snow,
+Domino and Flashlight, way to go!</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Washed Hands That Glow</p>
-<audio controls preload="none" src="songs/09-washed-hands-that-glow.mp3"><source src="songs/09-washed-hands-that-glow.mp3" type="audio/mpeg"></audio>
+</section>
+<section class="card playlist" id="pl-hanukkah" data-playlist="hanukkah">
+<div class="pl-head"><h2>🕎 Hanukkah <span class="count">(5)</span></h2>
+<button type="button" class="playall" data-playall="hanukkah" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">Sweet songs for the Festival of Lights.</p>
+<p class="status" data-status="hanukkah" aria-live="polite">Tap Play all to hear all 5 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Eight Bright Nights</p>
+<audio controls preload="none" src="songs/eight-bright-nights.mp3"><source src="songs/eight-bright-nights.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Doo-bee-doo, soft and low
-Cassie purrs, &quot;Nice and slow&quot;
+One little flame in the dark of night,
+Glowing so warm, glowing so bright.
 
 [Verse 1]
-Before I eat, I stop and know
-It&#x27;s washing time, then I go
-Fluffy fur of bluey gray
-Cassie says, &quot;That&#x27;s the way!&quot;
-
-[Pre-Chorus]
-Soap and water, rub, rub, rub
-Rinse them off, then dry, dry, dry!
+Long ago, the oil was small,
+Just one day&#x27;s worth, that was all.
+Then a miracle came to stay,
+Burning bright for eight whole days!
 
 [Chorus]
-Wash, wash, hands that glow!
-Soap and water, nice and slow!
-Front and back and in between
-Cassie purrs, &quot;You&#x27;re so clean!&quot;
+Eight bright nights, shine so true,
+Warm gold light for me and you!
+Thankful hearts, hand in hand,
+Shining bright across the land!
 
 [Verse 2]
-Count to ten, then rinse it out
-Shake, shake, shake, then dry them out
-Catsandra hums a gentle tune
-Clean hands glowing, very soon!
-
-[Pre-Chorus]
-Soap and water, rub, rub, rub
-Rinse them off, then dry, dry, dry!
-
-[Chorus]
-Wash, wash, hands that glow!
-Soap and water, nice and slow!
-Front and back and in between
-Cassie purrs, &quot;You&#x27;re so clean!&quot;
+Helper candle shines so bright,
+Lighting one more every night.
+Set the candles by the glass,
+Sharing light with all who pass.
 
 [Bridge]
-I missed my thumb, then Cassie smiled
-&quot;One more rub, you&#x27;re doing great!&quot;
-I washed my thumb and dried it too
-Nu-jazz glow, from me to you!
+One, two, three, then four and five,
+Six and seven, warm and alive!
+Now all eight are shining high,
+Like little stars up in the sky!
 
-[Soft Break]
-Wash, wash, glow, glow, glow
-Nice and slow, here we go
-Wash, wash, glow, glow, glow
-Nice and slow, here we go
-
-[Final Chorus]
-Wash, wash, hands that glow!
-Soap and water, nice and slow!
-Front and back and in between
-Cassie purrs, &quot;You&#x27;re so clean!&quot;
+[Chorus]
+Eight bright nights, shine so true,
+Warm gold light for me and you!
+Thankful hearts, hand in hand,
+Shining bright across the land!
 
 [Outro]
-Doo-bee-doo, your hands are bright
-Great job washing, you did it right!
-</pre>
+Thank you for the light tonight,
+Eight bright nights, warm and bright.</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Share a Treat</p>
-<audio controls preload="none" src="songs/10-share-a-treat.mp3"><source src="songs/10-share-a-treat.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> Spin the Dreidel, Share the Joy</p>
+<audio controls preload="none" src="songs/spin-the-dreidel-share-the-joy.mp3"><source src="songs/spin-the-dreidel-share-the-joy.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Beep-boop! You did it!
-Robo&#x27;s here, get funky with it!
+Gather round, sit on the floor,
+Time to spin and laugh some more!
 
 [Verse 1]
-Robo&#x27;s got a cookie jar
-Robo&#x27;s got a race car
-&quot;Want a turn? Here you go!&quot;
-Sharing makes my circuits glow!
-
-[Pre-Chorus]
-Gears are turning, lights are on
-Sharing time, so sing along!
+Four little sides, give it a twirl,
+Watch the wooden dreidel whirl!
+Round and round and round it goes,
+Where it stops, nobody knows!
 
 [Chorus]
-Beep-boop, share a treat!
-Sharing makes the day so sweet!
-Robo says, &quot;Great job, you!&quot;
-Beep-boop, I&#x27;ll share too!
+Spin, spin, dreidel, spin!
+Everyone&#x27;s a friend to win!
+Family close, side by side,
+Warmth and joy we cannot hide!
 
 [Verse 2]
-One for you and one for me
-Sharing cookies, one, two, three
-Blocks and trains for all to play
-Robo shares them every day
-
-[Pre-Chorus]
-Gears are turning, lights are on
-Sharing time, so sing along!
-
-[Chorus]
-Beep-boop, share a treat!
-Sharing makes the day so sweet!
-Robo says, &quot;Great job, you!&quot;
-Beep-boop, I&#x27;ll share too!
+Four bright letters tell the tale,
+Of a light that did not fail.
+Pass the coins and clap your hands,
+Happiest game in all the land!
 
 [Bridge]
-Robo had one cookie, see?
-Snap! Now there&#x27;s one for you and me!
-Robo&#x27;s lights blinked on so bright
-&quot;Sharing makes me feel just right!&quot;
+Grandma laughs and cousins cheer,
+Love is glowing right in here.
+Every turn, we share the fun,
+Laughing, playing, every one!
 
-[Funk Break]
-Beep! Boop! Pass it round!
-Beep! Boop! Funky sound!
-Beep! Boop! Pass it round!
-Beep! Boop! Funky sound!
-
-[Final Chorus]
-Beep-boop, share a treat!
-Sharing makes the day so sweet!
-Robo says, &quot;Great job, you!&quot;
-Beep-boop, I&#x27;ll share too!
+[Chorus]
+Spin, spin, dreidel, spin!
+Everyone&#x27;s a friend to win!
+Family close, side by side,
+Warmth and joy we cannot hide!
 
 [Outro]
-Beep-boop! You did it!
-Share the love and get with it!
-</pre>
+Spin it once, then hold on tight,
+Family makes each evening bright.</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Made My Bed</p>
-<audio controls preload="none" src="songs/11-made-my-bed.mp3"><source src="songs/11-made-my-bed.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> Golden Latkes, Thankful Hearts</p>
+<audio controls preload="none" src="songs/golden-latkes-thankful-hearts.mp3"><source src="songs/golden-latkes-thankful-hearts.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Woo-hoo! Glitter time!
-Sparkle&#x27;s here, let&#x27;s go!
+Sizzle, sizzle in the pan,
+Best smell in the whole wide land!
 
 [Verse 1]
-Sun is up, the sky is blue
-Got a job I&#x27;m gonna do
-Pull the sheet up, nice and tight
-Fluff my pillow, get it right
-
-[Pre-Chorus]
-Sparkle peeks in, green and bright
-Pink cheeks smiling, what a sight!
+Golden latkes, crisp and warm,
+Made with love to keep out the storm.
+Fried in oil, a tasty treat,
+For the miracle so sweet!
 
 [Chorus]
-Made my bed! Made my bed!
-Great job! Sparkle said
-Puff, puff, glitter in the air
-Neat and tidy everywhere!
-Made my bed! Made my bed!
-Great job! Great job! Sparkle said
+Thankful hearts around the room,
+Chasing off the winter gloom!
+Pass the plate and take a bite,
+Sharing love this cozy night!
 
 [Verse 2]
-Blanket flat, no bumps at all
-Teddy sitting by the wall
-Tuck the corners, one, two, three
-Look how neat my room can be!
-
-[Pre-Chorus]
-Sparkle spins and gives a cheer
-Woo-hoo! Glitter time is here!
-
-[Chorus]
-Made my bed! Made my bed!
-Great job! Sparkle said
-Puff, puff, glitter in the air
-Neat and tidy everywhere!
-Made my bed! Made my bed!
-Great job! Great job! Sparkle said
+Applesauce or creamy white,
+Every forkful tastes just right.
+Pull a chair up to the table,
+Help out any way you&#x27;re able!
 
 [Bridge]
-Sparkle gave a happy puff
-Rainbow glitter, shiny stuff
-On my pillow, on my sheet
-Now my bed looks extra sweet!
+Thank you for the food we share,
+Thank you for the love right there.
+Smiles and hugs from ear to ear,
+Joy and warmth when you are near!
 
-[Break]
-Hey! Ho! Bed is made!
-Hey! Ho! Great job, yay!
-Hey! Ho! Bed is made!
-Hey! Ho! Great job, yay!
-
-[Final Chorus]
-Made my bed! Made my bed!
-Great job! Sparkle said
-Puff, puff, glitter in the air
-Neat and tidy everywhere!
-Made my bed! Made my bed!
-Great job! Great job! Sparkle said
+[Chorus]
+Thankful hearts around the room,
+Chasing off the winter gloom!
+Pass the plate and take a bite,
+Sharing love this cozy night!
 
 [Outro]
-Woo-hoo! Glitter time!
-You did great, you shine!
-</pre>
+Golden latkes, warm and sweet,
+Thankful hearts, our joy&#x27;s complete.</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Room For You</p>
-<audio controls preload="none" src="songs/12-room-for-you.mp3"><source src="songs/12-room-for-you.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Eight Nights of Shine and Swing</p>
+<audio controls preload="none" src="songs/eight-nights-of-shine-and-swing.mp3"><source src="songs/eight-nights-of-shine-and-swing.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Oh-oh-oh, oh-oh-oh
-Here comes Kierkegaard!
+Snap your fingers, tap your toes,
+Here is how Hanukkah goes!
 
 [Verse 1]
-Out on the playground, big and wide
-One kid&#x27;s standing by the side
-Kierkegaard, so big and red
-Spiral stalks up on his head
-
-[Pre-Chorus]
-He looks at me, I know what to do
-Wave my hand, &quot;Come play too!&quot;
+Light the helper candle high,
+Watch the golden glow go by!
+Tiny jar of oil so small,
+Lasted eight whole nights for all!
 
 [Chorus]
-There&#x27;s room for you right here!
-Come on in, the circle&#x27;s near!
-Hand in hand, we sing it loud
-Great job, you, we&#x27;re all so proud!
+Swing and shine, eight bright nights!
+Warm gold candles, cozy lights!
+Spin the dreidel, clap your hands,
+Happiest time in all the land!
 
 [Verse 2]
-&quot;What&#x27;s your name? Want to play?
-You can run with us today!&quot;
-Now the circle&#x27;s one more wide
-Lots of friends, side by side
-
-[Pre-Chorus]
-He looks at me, I know what to do
-Wave my hand, &quot;Come play too!&quot;
-
-[Chorus]
-There&#x27;s room for you right here!
-Come on in, the circle&#x27;s near!
-Hand in hand, we sing it loud
-Great job, you, we&#x27;re all so proud!
+Dreidel spinning on the floor,
+Laughing, cheering, wanting more!
+Crispy latkes, hot and gold,
+Best treat ever to be told!
 
 [Bridge]
-Kierkegaard gave a great big cheer
-&quot;Look how many friends are here!&quot;
-New friend laughing, big and bright
-Everybody&#x27;s shining light
+Family gathered, warm and near,
+Thankful hearts for all we hear.
+Hold each other, sing along,
+Gratitude is our best song!
 
-[Sing-Along Break]
-Oh-oh-oh, room for you!
-Oh-oh-oh, room for you!
-Oh-oh-oh, room for you!
-Oh-oh-oh, room for you!
-
-[Final Chorus]
-There&#x27;s room for you right here!
-Come on in, the circle&#x27;s near!
-Hand in hand, we sing it loud
-Great job, you, we&#x27;re all so proud!
+[Chorus]
+Swing and shine, eight bright nights!
+Warm gold candles, cozy lights!
+Spin the dreidel, clap your hands,
+Happiest time in all the land!
 
 [Outro]
-There&#x27;s room for you right here
-Great job, friend, let&#x27;s give a cheer!
-</pre>
+Snap your fingers, smile so bright,
+Happy Hanukkah tonight!</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Gentle Paws</p>
-<audio controls preload="none" src="songs/13-gentle-paws.mp3"><source src="songs/13-gentle-paws.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="5">
+<p class="title"><span class="num">5.</span> Miracle</p>
+<audio controls preload="none" src="songs/miracle.mp3"><source src="songs/miracle.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Shh, shh, soft and low
-Rory&#x27;s here, nice and slow
+Hey! Hey! Come join the ring!
+Domino&#x27;s leading, let&#x27;s dance and sing!
 
 [Verse 1]
-New baby sleeping in the crib
-Tiny hands and a little bib
-I tiptoe in, so soft and sweet
-Quiet hands and quiet feet
+Domino calls out, &quot;Join hands with me!
+We&#x27;re cheering the miracle, happy and free!&quot;
+Pip waddles in, Robo beeps with delight,
+One little oil jar burned eight whole nights!
+Clap, clap, clap to the happy beat,
+Clap, clap, clap, what a joy so sweet!
 
 [Chorus]
-Gentle paws, soft and slow
-Rory purrs a lullaby low
-Great job being gentle, you
-Baby&#x27;s safe and cozy too
+Hey, hey, dance in a ring!
+Eight bright nights, let&#x27;s laugh and sing!
+Step to the side, around we go,
+Cheering the miracle&#x27;s golden glow!
+Hey, hey, dance in a ring!
+Happy Hanukkah, let&#x27;s sing!
 
 [Verse 2]
-Rory pads around the bed
-Purring softly, &quot;Sleepyhead&quot;
-I pat the blanket, nice and light
-Whisper, &quot;Baby, sleep tight&quot;
+Stompy the dino steps into the ring,
+Sparkle the dragon is ready to sing!
+One tiny flame that lasted eight days,
+Lighting our hearts in wonderful ways!
+Stomp, stomp, stomp to the festive beat,
+Stomp, stomp, stomp with your happy feet!
 
 [Chorus]
-Gentle paws, soft and slow
-Rory purrs a lullaby low
-Great job being gentle, you
-Baby&#x27;s safe and cozy too
+Hey, hey, dance in a ring!
+Eight bright nights, let&#x27;s laugh and sing!
+Step to the side, around we go,
+Cheering the miracle&#x27;s golden glow!
+Hey, hey, dance in a ring!
+Happy Hanukkah, let&#x27;s sing!
 
 [Bridge]
-Baby gave a tiny yawn
-Rory purred a sleepy song
-Baby smiled, then closed both eyes
-Quiet as the starry skies
+Bruce&#x27;s eye stalks wiggle with cheer,
+Kierkegaard&#x27;s crown dances right in here!
+Hands up high to the glowing light,
+Thankful for miracles shining bright!
+Hands up high, hey, hey, hooray,
+Eight bright nights to light the way!
 
 [Final Chorus]
-Gentle paws, soft and slow
-Rory purrs a lullaby low
-Great job being gentle, you
-Baby&#x27;s safe and cozy too
+Hey, hey, dance in a ring!
+Eight bright nights, let&#x27;s laugh and sing!
+Step to the side, around we go,
+Cheering the miracle&#x27;s golden glow!
+Hey, hey, dance in a ring!
+Happy Hanukkah, let&#x27;s sing!
 
 [Outro]
-Gentle paws, soft and slow
-Great job, helper, way to go
-</pre>
+Domino, Pip, and Robo cheer,
+Stompy and Sparkle, Bruce right here!
+Kierkegaard smiles in the candlelight,
+Happy Hanukkah, eight nights bright!
+Hey!</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Trombone Treasure Hunt</p>
-<audio controls preload="none" src="songs/14-trombone-treasure-hunt.mp3"><source src="songs/14-trombone-treasure-hunt.mp3" type="audio/mpeg"></audio>
+</section>
+<section class="card playlist" id="pl-quiet-feet" data-playlist="quiet-feet">
+<div class="pl-head"><h2>🧭 Adventure Quiet Feet <span class="count">(7)</span></h2>
+<button type="button" class="playall" data-playall="quiet-feet" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">High-energy adventure songs that keep feet from getting noisy, downstairs-neighbor friendly.</p>
+<p class="status" data-status="quiet-feet" aria-live="polite">Tap Play all to hear all 7 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Jungle Safari Quiet Feet</p>
+<audio controls preload="none" src="songs/jungle-safari-quiet-feet.mp3"><source src="songs/jungle-safari-quiet-feet.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Doo-bee-doo, treasure day!
-Cassie, let&#x27;s find socks today!
+Safari hat, it&#x27;s on his head,
+Wags is ready, way past bed!
+Floppy ears tucked under the brim,
+Pat your hat and go with him!
 
 [Verse 1]
-Socks in a basket, mixed-up bunch
-Cassie starts the treasure hunt
-&quot;Blue one, stripe one, polka dot&quot;
-Find its friend, I know the spot!
-
-[Pre-Chorus]
-Hunt and match, then stack them neat
-Treasure pairs feel extra sweet!
+Tiptoe, tiptoe, into the trees,
+Tiptoe, tiptoe, soft as a breeze!
+Tiptoe past the big green leaves,
+Wags says, &quot;Tiptoe, follow me!&quot;
 
 [Chorus]
-Find the pair! Socks, hooray!
-Match them up and put away!
-Catsandra cheers, &quot;Great job, you!&quot;
-Sock-hunt treasure, two by two!
+Safari, safari, quiet feet!
+Wags is leading, feel the beat!
+Tiptoe, tiptoe, round we go,
+Quiet feet, nice and slow!
 
 [Verse 2]
-One black sock, now where&#x27;s the twin?
-Cassie grins, &quot;Look there, my friend!&quot;
-Under the chair, I find it fast
-Matching socks, the hunt is a blast!
-
-[Pre-Chorus]
-Hunt and match, then stack them neat
-Treasure pairs feel extra sweet!
+Shh, shh, a lion&#x27;s napping,
+Big soft snore, his tail is tapping!
+Crawl, crawl, crawl down low,
+Past the lion, slow, slow, slow!
 
 [Chorus]
-Find the pair! Socks, hooray!
-Match them up and put away!
-Catsandra cheers, &quot;Great job, you!&quot;
-Sock-hunt treasure, two by two!
+Safari, safari, quiet feet!
+Wags is leading, feel the beat!
+Tiptoe, tiptoe, round we go,
+Quiet feet, nice and slow!
 
 [Bridge]
-The last red sock was hard to see
-Cassie pointed, &quot;Next to me!&quot;
-I scooped it up and made the pair
-Trombone cheers filled up the air!
+Look! A baby elephant, lost and blue,
+Swing your trunk, she&#x27;ll swing hers too!
+Swing, swing, side to side,
+Back to Mama, safe inside!
 
-[Trombone Break]
-Wah-wah! Find the pair!
-Wah-wah! Socks are there!
-Wah-wah! Find the pair!
-Wah-wah! Socks are there!
+[Verse 3]
+Home again, the toys are out,
+Scoop them up, that&#x27;s what it&#x27;s about!
+Scoop, scoop, one by one,
+Wags wags his tail, the job is done!
 
 [Final Chorus]
-Find the pair! Socks, hooray!
-Match them up and put away!
-Catsandra cheers, &quot;Great job, you!&quot;
-Sock-hunt treasure, two by two!
-
-[Outro]
-Doo-bee-doo, the hunt is done!
-Great job, matcher, you&#x27;re the one!
-</pre>
+Safari, safari, quiet feet!
+Wags is leading, feel the beat!
+Tiptoe, tiptoe, round we go,
+Quiet feet, nice and slow!
+Great job, buddy, the toys are away!
+Wags says, &quot;Woof! What a day!&quot;</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Feed the Hound</p>
-<audio controls preload="none" src="songs/15-feed-the-hound.mp3"><source src="songs/15-feed-the-hound.mp3" type="audio/mpeg"></audio>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> The Lost Star Space Rescue</p>
+<audio controls preload="none" src="songs/lost-star-space-rescue.mp3"><source src="songs/lost-star-space-rescue.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro - big rock]
+Helmets on and buckle in,
+Our space adventure&#x27;s about to begin!
+Ten, nine, eight, count down low,
+Three, two, one, now here we go!
+
+[Verse 1 - rock]
+Rocket arms up, point them high,
+Rumble, rumble, through the sky!
+Lean to the left, lean to the right,
+Zooming past the moon tonight!
+
+[Chorus - big rock]
+Blast off, blast off, quiet feet!
+Space adventure, feel the beat!
+Up we fly and spin around,
+Never, ever shake the ground!
+
+[Verse 2 - slow-motion funk]
+Uh-oh, no gravity up here,
+Float, float, float, now slow-mo, clear!
+Swim through stars and wave hello,
+Funky floating, nice and slow!
+
+[Verse 3 - K-pop]
+Look! A little alien, so sad,
+Lost her star, the best she had!
+&quot;Don&#x27;t you worry, we will help!&quot;
+Point, spin, pose, let&#x27;s go help!
+
+[Chorus - big rock]
+Blast off, blast off, quiet feet!
+Space adventure, feel the beat!
+Up we fly and spin around,
+Never, ever shake the ground!
+
+[Verse 4 - country]
+Ride a comet, hold on tight,
+Gallop soft across the night!
+Swing your lasso, round and round,
+Catch that star, now pull it down!
+
+[Bridge - slow and sneaky]
+Shh, shh, the space giant&#x27;s asleep...
+Tiptoe past him, don&#x27;t make a peep...
+Crawl real low, slow, slow, slow...
+He&#x27;s still snoring, here we go!
+
+[Verse 5 - disco]
+Give the star back, shining bright,
+Alien smiles, she glows with light!
+Disco hips and disco hands,
+Party time in alien lands!
+
+[Dance Break - all the styles]
+Rocket arms! Swoosh, swoosh, swoosh!
+Floating swim! Now a slow-mo push!
+Lasso! Tiptoe! Disco spin!
+Wiggle, wiggle, spin again!
+
+[Final Chorus - biggest rock]
+Blast off, blast off, quiet feet!
+Space adventure, feel the beat!
+Up we fly and spin around,
+Never, ever shake the ground!
+Great job, buddy, you saved the day!
+Helping friends is the very best way!
+
+[Outro - soft]
+Fly back home, the stars say bye,
+Wave to your friend way up high,
+Land so soft, now flop and rest,
+Space rescue heroes, you&#x27;re the best!</pre>
+</details>
+</div>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> Mixed-Up Quiet Feet</p>
+<audio controls preload="none" src="songs/mixed-up-quiet-feet.mp3"><source src="songs/mixed-up-quiet-feet.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro - big rock]
+Wake up, wake up, something&#x27;s wrong!
+Everything&#x27;s mixed up in this song!
+Kierkegaard&#x27;s red, but his crown&#x27;s on his toes,
+Spiral stalks wiggle wherever he goes!
+
+[Verse 1 - funky sneak]
+Walk backward, backward, through the hall,
+Backward, backward, don&#x27;t you fall!
+Kierkegaard walks backward too,
+Backward, backward, me and you!
+
+[Chorus - big rock]
+Mixed up, mixed up, quiet feet!
+Upside-down, but feel the beat!
+Wiggle your nose, wiggle it round,
+Never, ever shake the ground!
+
+[Verse 2 - K-pop]
+The cat says &quot;moo&quot; and the cow says &quot;meow&quot;!
+The fish wants to fly, but it doesn&#x27;t know how!
+Flap, flap, flap like a fishy bird,
+Kierkegaard flaps, the silliest bird!
+
+[Chorus - big rock]
+Mixed up, mixed up, quiet feet!
+Upside-down, but feel the beat!
+Wiggle your nose, wiggle it round,
+Never, ever shake the ground!
+
+[Verse 3 - country]
+Ride your horse, but it&#x27;s a duck!
+Waddle, waddle, cluck, cluck, cluck!
+Kierkegaard waddles, red and proud,
+Waddle soft, don&#x27;t quack too loud!
+
+[Bridge - slow and sneaky]
+Shh, shh, now freeze in place...
+Make your silliest, funniest face...
+Kierkegaard&#x27;s stalks freeze, curl and all...
+Freeze, freeze, the funniest of all!
+
+[Verse 4 - disco]
+Disco mittens on your feet,
+Wiggle your fingers to the beat!
+Kierkegaard&#x27;s spirals bounce and glow,
+Wiggle, wiggle, high and low!
+
+[Dance Break - slow spin]
+Spin around, slow, slow, slow,
+Kierkegaard spins, here we go!
+Spin around, his crown spins too,
+Round and round, just like you!
+
+[Final Chorus - biggest rock]
+Mixed up, mixed up, quiet feet!
+Upside-down, but feel the beat!
+Wiggle your nose, wiggle it round,
+Never, ever shake the ground!
+Great job, buddy, you mixed it right!
+Kierkegaard cheers with all his might!
+
+[Outro - soft]
+Socks on feet and crown on head,
+Everything&#x27;s back, now off to bed,
+Big deep breath, now flop and rest,
+Mixed-up dancers, you&#x27;re the best!</pre>
+</details>
+</div>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Pirate Quiet Feet Adventure</p>
+<audio controls preload="none" src="songs/pirate-quiet-feet-adventure.mp3"><source src="songs/pirate-quiet-feet-adventure.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro - big rock]
+Ahoy, ahoy, what did we find?
+A treasure map with an X that shines!
+Fold it up and tuck it tight,
+Pirate adventure starts tonight!
+
+[Verse 1 - funky sneak]
+Tiptoe, tiptoe, down the dock,
+Tiptoe, tiptoe, tick-tock-tock!
+Tiptoe soft to the pirate ship,
+Tiptoe, tiptoe, sneak aboard, zip!
+
+[Chorus - big rock]
+Yo ho, quiet feet!
+Pirate crew, now feel the beat!
+Row your arms, row, row, row,
+Quiet feet wherever we go!
+
+[Verse 2 - K-pop]
+Shh, shh, a parrot&#x27;s sleeping,
+Bear crawl slow, we&#x27;re softly creeping!
+Crawl, crawl, crawl so low,
+Past the parrot, nice and slow!
+
+[Chorus - big rock]
+Yo ho, quiet feet!
+Pirate crew, now feel the beat!
+Row your arms, row, row, row,
+Quiet feet wherever we go!
+
+[Verse 3 - country]
+Hop in the boat and sit right down,
+Row, row, row, away from town!
+Row, row, row, yee-haw,
+A tiny island, look what I saw!
+
+[Bridge - slow and sneaky]
+Shh, shh, the X is here...
+Dig, dig, dig, the chest is near...
+Dig, dig, dig, slow, slow, slow...
+Glow sticks, glow sticks, watch them glow!
+
+[Verse 4 - disco]
+Wave your glow sticks side to side,
+Wave them, wave them, shine with pride!
+Wave them high and wave them low,
+Treasure party, glow, glow, glow!
+
+[Final Chorus - biggest rock]
+Yo ho, quiet feet!
+Pirate crew, now feel the beat!
+Row your arms, row, row, row,
+Quiet feet wherever we go!
+Great job, pirate, what a find!
+Glow-stick treasure, one of a kind!
+
+[Outro - big rock, then soft]
+Row back home, the moon is bright,
+Hug your map and hold it tight,
+Big deep breath, now rest your feet,
+Pirate crew, you can&#x27;t be beat!</pre>
+</details>
+</div>
+<div class="song" data-n="5">
+<p class="title"><span class="num">5.</span> The Quiet Feet Adventure</p>
+<audio controls preload="none" src="songs/quiet-feet-adventure.mp3"><source src="songs/quiet-feet-adventure.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro - big rock]
+Hey there, buddy! Are you ready?
+Quiet feet, but keep it steady!
+Hands up high and hearts beat loud,
+Adventure time, let&#x27;s make &#x27;em proud!
+
+[Verse 1 - funky sneak]
+Tiptoe, tiptoe, through the jungle,
+Sneaky steps, don&#x27;t make a rumble!
+Duck down low beneath the vines,
+Wiggle, wiggle through the lines!
+
+[Chorus - big rock]
+Go, go, quiet feet!
+Big adventure, feel the beat!
+Swing those arms and spin around,
+Never, ever shake the ground!
+
+[Verse 2 - K-pop]
+Uh-oh, a river, cold and blue!
+Swim, swim, swim, big arms, woo-hoo!
+Row the boat, pull left, pull right,
+Point it, flick it, hold it tight!
+
+[Chorus - big rock]
+Go, go, quiet feet!
+Big adventure, feel the beat!
+Swing those arms and spin around,
+Never, ever shake the ground!
+
+[Verse 3 - country]
+Saddle up, it&#x27;s horsey time,
+Gallop in place, but soft, that&#x27;s fine!
+Swing the rope up over your head,
+Yee-haw whisper, like I said!
+
+[Bridge - slow and sneaky]
+Shh, shh, a sleepy bear...
+Freeze like statues, right right there...
+Bear crawl backward, slow, slow, slow...
+Now he&#x27;s snoring, here we go!
+
+[Verse 4 - disco]
+Climb the mountain, hand by hand,
+Reach the top, the best in the land!
+Point to the sky, now point to the floor,
+Disco hips, let&#x27;s do some more!
+
+[Dance Break - all the styles]
+Robot arms! Beep, beep, beep!
+Karate chop! Now take a peek!
+Swim! Row! Gallop! Climb!
+Wiggle, wiggle, one more time!
+
+[Final Chorus - biggest rock]
+Go, go, quiet feet!
+Big adventure, feel the beat!
+Swing those arms and spin around,
+Never, ever shake the ground!
+Go, go, buddy! You&#x27;re a star!
+Spin around, look how great you are!
+
+[Outro - soft]
+Back home now, the trip is done,
+Wave goodbye, we had such fun!
+Big deep breath, now flop and rest,
+Quiet feet adventurers, the best!</pre>
+</details>
+</div>
+<div class="song" data-n="6">
+<p class="title"><span class="num">6.</span> Santa's Quiet Feet Adventure</p>
+<audio controls preload="none" src="songs/santa-quiet-feet-adventure.mp3"><source src="songs/santa-quiet-feet-adventure.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro - big rock]
+Ring, ring! It&#x27;s the North Pole line!
+Santa needs help, and it&#x27;s Christmas time!
+Kevin the husky gives a happy howl,
+Ah-ooo! Let&#x27;s help Santa now!
+
+[Verse 1 - driving rock]
+Tiptoe, tiptoe, through the snow,
+Kevin&#x27;s thick fur keeps him warm, you know!
+Tiptoe, tiptoe, to the workshop door,
+Tiptoe soft across the floor!
+
+[Chorus - soaring rock]
+Ho, ho, quiet feet!
+Christmas Eve, now feel the beat!
+Reach your arms up to the sky,
+Christmas stars are shining high!
+
+[Verse 2 - driving rock]
+Wrap the presents, roll, roll, roll,
+Roll the paper, here we go!
+Kevin holds the tape with care,
+Roll, roll, roll, a gift right there!
+
+[Chorus - soaring rock]
+Ho, ho, quiet feet!
+Christmas Eve, now feel the beat!
+Reach your arms up to the sky,
+Christmas stars are shining high!
+
+[Verse 3 - driving rock]
+Uh-oh, the sleigh is stuck in snow!
+Push, push, push, now nice and slow!
+Kevin pushes with his strong husky paws,
+Push, push, push for Santa Claus!
+
+[Bridge - soft rock, slow and sneaky]
+Shh, shh, the house is still...
+Tiptoe softly, over the sill...
+Kevin&#x27;s cold nose sniffs, slow, slow, slow...
+Leave the gifts, now off we go!
+
+[Verse 4 - big rock]
+Fly the sleigh up through the night,
+Flap your arms, the stars are bright!
+Flap, flap, flap so high,
+Kevin howls across the sky!
+
+[Final Chorus - biggest soaring rock]
+Ho, ho, quiet feet!
+Christmas Eve, now feel the beat!
+Reach your arms up to the sky,
+Christmas stars are shining high!
+Great job, buddy, you wrapped so well!
+Kevin howls, &quot;Ah-ooo! Jingle bell!&quot;
+
+[Outro - soft]
+Back home now, the sleigh flies on,
+Santa waves, and then he&#x27;s gone,
+Big deep breath, now flop and rest,
+Kevin&#x27;s helpers, you&#x27;re the best!</pre>
+</details>
+</div>
+<div class="song" data-n="7">
+<p class="title"><span class="num">7.</span> Underwater Treasure Dive</p>
+<audio controls preload="none" src="songs/underwater-treasure-hunt.mp3"><source src="songs/underwater-treasure-hunt.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
 <pre class="lyrics">[Intro]
-Yee-haw! Here comes Wags!
-Stomp, clap, let&#x27;s go!
+Waddle, waddle, here comes Pip,
+Ready for an ocean trip!
+Waddle, waddle, side to side,
+Pip&#x27;s the guide, let&#x27;s take a ride!
 
 [Verse 1]
-Sun comes up over the yard
-Hound dog&#x27;s waitin&#x27;, lookin&#x27; hard
-Floppy ears and a waggin&#x27; tail
-Hungry pup gives a happy wail
-Grab the scoop and fill the bowl
-Fresh cool water, here we go!
+Swim, swim, through the coral reef,
+Pink and orange, like a leaf!
+Swim your arms, so smooth and slow,
+Follow Pip, and off we go!
 
 [Chorus]
-Stomp and clap, feed the hound!
-Best helper in this town!
-Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
-Great job feedin&#x27; the dog today!
+Dive, dive, quiet feet!
+Under the sea, now feel the beat!
+Point your hands and dive on down,
+Never, ever shake the ground!
 
 [Verse 2]
-Set it down, nice and slow
-Hound dog&#x27;s waggin&#x27; to and fro
-Crunch and munch, a yummy meal
-That&#x27;s how happy helpers feel!
+Shh, shh, an octopus naps,
+Eight long arms in sleepy wraps!
+Tiptoe, tiptoe, past his bed,
+Tiptoe soft, don&#x27;t bump his head!
 
 [Chorus]
-Stomp and clap, feed the hound!
-Best helper in this town!
-Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
-Great job feedin&#x27; the dog today!
+Dive, dive, quiet feet!
+Under the sea, now feel the beat!
+Point your hands and dive on down,
+Never, ever shake the ground!
 
 [Bridge]
-Wags ran circles in the yard
-Hound dog did a happy romp
-Round and round the two of them ran
-That hound dog&#x27;s a great big fan!
+Hop in the little submarine,
+Row, row, row, the water&#x27;s green!
+Row, row, row, so deep, so low,
+Pip says, &quot;Row, I see it glow!&quot;
 
-[Stomp Break]
-Stomp, clap! Stomp, clap!
-Stomp, clap! Yee-haw!
-
-[Final Chorus]
-Stomp and clap, feed the hound!
-Best helper in this town!
-Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
-Great job feedin&#x27; the dog today!
-
-[Outro]
-Stomp, clap, yee-haw!
-Great job, partner, way to go!
-</pre>
-</details>
-</div>
-<div class="song">
-<p class="title">Get Dressed</p>
-<audio controls preload="none" src="songs/16-get-dressed.mp3"><source src="songs/16-get-dressed.mp3" type="audio/mpeg"></audio>
-<details>
-<summary>Lyrics</summary>
-<pre class="lyrics">[Intro]
-Vamos! Hurry, let&#x27;s go!
-Pongo&#x27;s here, get dressed, olé!
-
-[Verse 1]
-Sun is up, the clothes are there
-Shirt goes on with extra care
-Pongo calls, &quot;Vamos, let&#x27;s go!&quot;
-&quot;Pants on next, now here we go!&quot;
-
-[Pre-Chorus]
-Button, zipper, one, two, three
-Uno, dos, tres, wait and see!
-
-[Chorus]
-Shirt, pants, shoes, let&#x27;s go!
-Dressed so fast, from head to toe!
-Great job, great job, look at you!
-Pongo cheers, &quot;Olé, you too!&quot;
-
-[Verse 2]
-Left shoe, right shoe, tie them tight
-Pongo claps, &quot;You&#x27;re doing it right!&quot;
-&quot;Vamos! Hurry!&quot; Pongo sings
-Dressed and ready for all the things!
-
-[Pre-Chorus]
-Button, zipper, one, two, three
-Uno, dos, tres, wait and see!
-
-[Chorus]
-Shirt, pants, shoes, let&#x27;s go!
-Dressed so fast, from head to toe!
-Great job, great job, look at you!
-Pongo cheers, &quot;Olé, you too!&quot;
-
-[Bridge]
-My shirt was backward, then I laughed
-Pongo giggled, &quot;Flip it fast!&quot;
-I turned it around and slipped on shoes
-Dressed in rhythm, that&#x27;s big news!
-
-[Dance Break]
-Shirt! Pants! Shoes! Let&#x27;s go!
-Vamos, olé, and head to toe!
-Shirt! Pants! Shoes! Let&#x27;s go!
-Vamos, olé, and head to toe!
+[Verse 3]
+A treasure chest, the lid comes up,
+Glow sticks shining, light it up!
+Wave your glow sticks, wave them high,
+Disco sea, now wave goodbye!
 
 [Final Chorus]
-Shirt, pants, shoes, let&#x27;s go!
-Dressed so fast, from head to toe!
-Great job, great job, look at you!
-Pongo cheers, &quot;Olé, you too!&quot;
-
-[Outro]
-Vamos! Get dressed, olé!
-Great job getting dressed today!
-</pre>
+Dive, dive, quiet feet!
+Under the sea, now feel the beat!
+Point your hands and dive on down,
+Never, ever shake the ground!
+Great job, divers, what a find!
+Pip says, &quot;Best crew of any kind!&quot;</pre>
 </details>
 </div>
-<div class="song">
-<p class="title">High-Five Burst</p>
-<audio controls preload="none" src="songs/17-high-five-burst.mp3"><source src="songs/17-high-five-burst.mp3" type="audio/mpeg"></audio>
-<details>
-<summary>Lyrics</summary>
-<pre class="lyrics">[Intro]
-Woo-hoo! Glitter time!
-Sparkle&#x27;s here, high five, let&#x27;s shine!
-
-[Verse 1]
-Dinner&#x27;s done, I leave my chair
-Carry my plate with extra care
-Sparkle puffs a glitter five
-&quot;To the sink, then high five!&quot;
-
-[Pre-Chorus]
-Cup and fork and plate all in
-High five ready, let&#x27;s begin!
-
-[Chorus]
-High five! High five! Plate is clear!
-Great job, helper, give a cheer!
-Woo-hoo! Glitter time!
-Up top, you did it fine!
-
-[Verse 2]
-Rinse the crumbs, then set it down
-Sparkle cheers and dances &#x27;round
-&quot;Woo-hoo! You cleared that plate!&quot;
-High five time, it feels so great!
-
-[Pre-Chorus]
-Cup and fork and plate all in
-High five ready, let&#x27;s begin!
-
-[Chorus]
-High five! High five! Plate is clear!
-Great job, helper, give a cheer!
-Woo-hoo! Glitter time!
-Up top, you did it fine!
-
-[Bridge]
-One last spoon was on the table
-Sparkle said, &quot;You can do it, you!&quot;
-I took the spoon back to the sink
-Then we high-fived, quick as a wink!
-
-[Dance Break]
-High five! High five! Plate is clear!
-Olé, burst, give a cheer!
-High five! High five! Plate is clear!
-Olé, burst, give a cheer!
-
-[Final Chorus]
-High five! High five! Plate is clear!
-Great job, helper, give a cheer!
-Woo-hoo! Glitter time!
-Up top, you did it fine!
-
-[Outro]
-Woo-hoo! Glitter time!
-Great job, high five, you shine!
-</pre>
-</details>
-</div>
-<div class="song">
-<p class="title">Clean Room Conga</p>
-<audio controls preload="none" src="songs/18-clean-room-conga.mp3"><source src="songs/18-clean-room-conga.mp3" type="audio/mpeg"></audio>
-<details>
-<summary>Lyrics</summary>
-<pre class="lyrics">[Intro]
-Ooh, ooh! Here comes Pip!
-Waddle, waddle, conga trip!
-
-[Verse 1]
-Socks on the floor, a shirt on the chair
-Pip starts waddling here and there
-Black and white, a conga line
-&quot;Grab those clothes, it&#x27;s hamper time!&quot;
-
-[Pre-Chorus]
-Waddle, waddle, kick your feet
-Follow Pip down hamper street!
-
-[Chorus]
-Conga, conga, clothes away!
-To the hamper, hip-hooray!
-Pip says, &quot;Wheee! Great job!&quot;
-Waddle, slide, and off we go!
-
-[Verse 2]
-Pajamas, towels, one more sock
-Drop them in, tick-tock, tick-tock
-Pip belly-slides to lead the way
-Dirty clothes are put away!
-
-[Pre-Chorus]
-Waddle, waddle, kick your feet
-Follow Pip down hamper street!
-
-[Chorus]
-Conga, conga, clothes away!
-To the hamper, hip-hooray!
-Pip says, &quot;Wheee! Great job!&quot;
-Waddle, slide, and off we go!
-
-[Bridge]
-Pip peeked under the bed and grinned
-&quot;One more sock! Look what I found, friend!&quot;
-I pulled it out and joined the line
-Into the hamper, feeling fine!
-
-[Dance Break]
-Waddle left! Waddle right!
-Conga, conga, looking bright!
-Waddle left! Waddle right!
-Conga, conga, looking bright!
-
-[Final Chorus]
-Conga, conga, clothes away!
-To the hamper, hip-hooray!
-Pip says, &quot;Wheee! Great job!&quot;
-Waddle, slide, and off we go!
-
-[Outro]
-Ooh, ooh! Hamper&#x27;s full!
-Great job, helper, wonderful!
-</pre>
-</details>
-</div>
-<div class="song">
-<p class="title">We Are Kind</p>
+</section>
+<section class="card playlist" id="pl-kindness" data-playlist="kindness">
+<div class="pl-head"><h2>💛 Kindness Songs <span class="count">(9)</span></h2>
+<button type="button" class="playall" data-playall="kindness" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">Beautiful songs to inspire kindness and inclusion.</p>
+<p class="status" data-status="kindness" aria-live="polite">Tap Play all to hear all 9 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> We Are Kind</p>
 <audio controls preload="none" src="songs/19-we-are-kind.mp3"><source src="songs/19-we-are-kind.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
@@ -1292,8 +1243,1398 @@ Everybody shout, Hooray!
 </pre>
 </details>
 </div>
-<div class="song">
-<p class="title">Whisper to Roar</p>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> Silly Domino</p>
+<audio controls preload="none" src="songs/08-silly-domino.mp3"><source src="songs/08-silly-domino.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+One, two, three, four!
+Silly, silly, here comes more!
+
+[Verse 1]
+Domino hid behind the chair
+Peek-a-boo! Surprise! Right there!
+Wiggle whiskers, twitch that nose
+Everybody laughs, here it goes!
+
+[Pre-Chorus]
+Giggle, giggle, hee, hee, hee
+Silly&#x27;s fun for you and me!
+
+[Chorus]
+Silly Domino! Silly Domino!
+Tickle, giggle, here we go!
+Kind and funny, that&#x27;s the way
+You made everybody laugh today!
+Silly Domino! (Hey!) Silly Domino! (Hey!)
+Great job being silly, yo!
+
+[Verse 2]
+You made a funny face at Dad
+He laughed so hard, it made him glad
+A gentle tickle, soft and light
+Domino purrs, &quot;You did it right!&quot;
+
+[Pre-Chorus]
+Giggle, giggle, hee, hee, hee
+Silly&#x27;s fun for you and me!
+
+[Chorus]
+Silly Domino! Silly Domino!
+Tickle, giggle, here we go!
+Kind and funny, that&#x27;s the way
+You made everybody laugh today!
+Silly Domino! (Hey!) Silly Domino! (Hey!)
+Great job being silly, yo!
+
+[Bridge]
+Silly is kind, silly is sweet
+Never mean and never rough
+If a friend says, &quot;Stop, that&#x27;s enough&quot;
+We stop and smile, that&#x27;s the stuff!
+Domino chased that tail around
+Round and round, then plop! Fell down!
+Everybody laughed, hooray!
+Then jumped right up to play!
+
+[Guitar Break]
+Hee, hee! Ha, ha!
+Tickle, tickle, ta-da!
+
+[Final Chorus]
+Silly Domino! Silly Domino!
+Tickle, giggle, here we go!
+Kind and funny, that&#x27;s the way
+You made everybody laugh today!
+Silly Domino! (Hey!) Silly Domino! (Hey!)
+Great job being silly, yo!
+
+[Outro]
+Silly, silly, kind and true
+Domino&#x27;s proud of you!
+</pre>
+</details>
+</div>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> Share a Treat</p>
+<audio controls preload="none" src="songs/10-share-a-treat.mp3"><source src="songs/10-share-a-treat.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Beep-boop! You did it!
+Robo&#x27;s here, get funky with it!
+
+[Verse 1]
+Robo&#x27;s got a cookie jar
+Robo&#x27;s got a race car
+&quot;Want a turn? Here you go!&quot;
+Sharing makes my circuits glow!
+
+[Pre-Chorus]
+Gears are turning, lights are on
+Sharing time, so sing along!
+
+[Chorus]
+Beep-boop, share a treat!
+Sharing makes the day so sweet!
+Robo says, &quot;Great job, you!&quot;
+Beep-boop, I&#x27;ll share too!
+
+[Verse 2]
+One for you and one for me
+Sharing cookies, one, two, three
+Blocks and trains for all to play
+Robo shares them every day
+
+[Pre-Chorus]
+Gears are turning, lights are on
+Sharing time, so sing along!
+
+[Chorus]
+Beep-boop, share a treat!
+Sharing makes the day so sweet!
+Robo says, &quot;Great job, you!&quot;
+Beep-boop, I&#x27;ll share too!
+
+[Bridge]
+Robo had one cookie, see?
+Snap! Now there&#x27;s one for you and me!
+Robo&#x27;s lights blinked on so bright
+&quot;Sharing makes me feel just right!&quot;
+
+[Funk Break]
+Beep! Boop! Pass it round!
+Beep! Boop! Funky sound!
+Beep! Boop! Pass it round!
+Beep! Boop! Funky sound!
+
+[Final Chorus]
+Beep-boop, share a treat!
+Sharing makes the day so sweet!
+Robo says, &quot;Great job, you!&quot;
+Beep-boop, I&#x27;ll share too!
+
+[Outro]
+Beep-boop! You did it!
+Share the love and get with it!
+</pre>
+</details>
+</div>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Room For You</p>
+<audio controls preload="none" src="songs/12-room-for-you.mp3"><source src="songs/12-room-for-you.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Oh-oh-oh, oh-oh-oh
+Here comes Kierkegaard!
+
+[Verse 1]
+Out on the playground, big and wide
+One kid&#x27;s standing by the side
+Kierkegaard, so big and red
+Spiral stalks up on his head
+
+[Pre-Chorus]
+He looks at me, I know what to do
+Wave my hand, &quot;Come play too!&quot;
+
+[Chorus]
+There&#x27;s room for you right here!
+Come on in, the circle&#x27;s near!
+Hand in hand, we sing it loud
+Great job, you, we&#x27;re all so proud!
+
+[Verse 2]
+&quot;What&#x27;s your name? Want to play?
+You can run with us today!&quot;
+Now the circle&#x27;s one more wide
+Lots of friends, side by side
+
+[Pre-Chorus]
+He looks at me, I know what to do
+Wave my hand, &quot;Come play too!&quot;
+
+[Chorus]
+There&#x27;s room for you right here!
+Come on in, the circle&#x27;s near!
+Hand in hand, we sing it loud
+Great job, you, we&#x27;re all so proud!
+
+[Bridge]
+Kierkegaard gave a great big cheer
+&quot;Look how many friends are here!&quot;
+New friend laughing, big and bright
+Everybody&#x27;s shining light
+
+[Sing-Along Break]
+Oh-oh-oh, room for you!
+Oh-oh-oh, room for you!
+Oh-oh-oh, room for you!
+Oh-oh-oh, room for you!
+
+[Final Chorus]
+There&#x27;s room for you right here!
+Come on in, the circle&#x27;s near!
+Hand in hand, we sing it loud
+Great job, you, we&#x27;re all so proud!
+
+[Outro]
+There&#x27;s room for you right here
+Great job, friend, let&#x27;s give a cheer!
+</pre>
+</details>
+</div>
+<div class="song" data-n="5">
+<p class="title"><span class="num">5.</span> Gentle Paws</p>
+<audio controls preload="none" src="songs/13-gentle-paws.mp3"><source src="songs/13-gentle-paws.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Shh, shh, soft and low
+Rory&#x27;s here, nice and slow
+
+[Verse 1]
+New baby sleeping in the crib
+Tiny hands and a little bib
+I tiptoe in, so soft and sweet
+Quiet hands and quiet feet
+
+[Chorus]
+Gentle paws, soft and slow
+Rory purrs a lullaby low
+Great job being gentle, you
+Baby&#x27;s safe and cozy too
+
+[Verse 2]
+Rory pads around the bed
+Purring softly, &quot;Sleepyhead&quot;
+I pat the blanket, nice and light
+Whisper, &quot;Baby, sleep tight&quot;
+
+[Chorus]
+Gentle paws, soft and slow
+Rory purrs a lullaby low
+Great job being gentle, you
+Baby&#x27;s safe and cozy too
+
+[Bridge]
+Baby gave a tiny yawn
+Rory purred a sleepy song
+Baby smiled, then closed both eyes
+Quiet as the starry skies
+
+[Final Chorus]
+Gentle paws, soft and slow
+Rory purrs a lullaby low
+Great job being gentle, you
+Baby&#x27;s safe and cozy too
+
+[Outro]
+Gentle paws, soft and slow
+Great job, helper, way to go
+</pre>
+</details>
+</div>
+<div class="song" data-n="6">
+<p class="title"><span class="num">6.</span> Kind Words</p>
+<audio controls preload="none" src="songs/kind-words.mp3"><source src="songs/kind-words.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Oh-oh-oh, oh-oh!
+Here comes Bruce!
+
+[Verse 1]
+Big and green with a friendly grin
+Two eye stalks wiggle as he walks in
+Bruce looks up and Bruce looks low
+&quot;Kind words help a friendship grow!&quot;
+
+[Pre-Chorus]
+Say it loud, say it true
+Kind words are coming through!
+
+[Chorus]
+Kind words! Kind words!
+Say them loud and proud!
+Kind words! Kind words!
+Sing them to the crowd!
+Bruce says, &quot;Great job, you!&quot;
+Kind words make the sky so blue!
+
+[Verse 2]
+&quot;Please&quot; and &quot;thank you,&quot; every day
+&quot;Nice job!&quot; &quot;Want to come and play?&quot;
+Bruce&#x27;s eye stalks bounce up high
+Happy faces, you and I!
+
+[Pre-Chorus]
+Say it loud, say it true
+Kind words are coming through!
+
+[Chorus]
+Kind words! Kind words!
+Say them loud and proud!
+Kind words! Kind words!
+Sing them to the crowd!
+Bruce says, &quot;Great job, you!&quot;
+Kind words make the sky so blue!
+
+[Bridge]
+The tower fell, the blocks came down
+My friend began to frown
+I said, &quot;That&#x27;s okay, let&#x27;s build it new!&quot;
+Bruce&#x27;s eye stalks cheered, &quot;Woo-hoo!&quot;
+
+[Sing-Along Break]
+Oh-oh-oh, kind words!
+Oh-oh-oh, kind words!
+Oh-oh-oh, kind words!
+Oh-oh-oh, kind words!
+
+[Final Chorus]
+Kind words! Kind words!
+Say them loud and proud!
+Kind words! Kind words!
+Sing them to the crowd!
+Bruce says, &quot;Great job, you!&quot;
+Kind words make the sky so blue!
+
+[Outro]
+Oh-oh-oh, kind words!
+Great job! Bruce is proud of you!</pre>
+</details>
+</div>
+<div class="song" data-n="7">
+<p class="title"><span class="num">7.</span> Here for You</p>
+<audio controls preload="none" src="songs/here-for-you.mp3"><source src="songs/here-for-you.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">Whoa-oh-oh, whoa-oh-oh
+Whoa-oh-oh, here we go
+
+Midnight&#x27;s sitting, feeling blue
+Little tears like morning dew
+I sit close and say, &quot;Hello,
+I&#x27;m right here, you&#x27;re not alone&quot;
+
+Domino comes, black and white
+Curls up close and holds on tight
+
+Whoa-oh-oh, I&#x27;ll be your light!
+Whoa-oh-oh, it&#x27;s gonna be all right!
+Great job, friend, you helped today
+Kind hearts chase the gray away!
+
+&quot;Want to look up at the stars?
+Let&#x27;s count them all, near and far&quot;
+Midnight smiles, a tiny spark
+Glowing like a happy heart
+
+Domino comes, black and white
+Curls up close and holds on tight
+
+Whoa-oh-oh, I&#x27;ll be your light!
+Whoa-oh-oh, it&#x27;s gonna be all right!
+Great job, friend, you helped today
+Kind hearts chase the gray away!
+
+Domino purred a gentle song
+Midnight hummed and sang along
+Two small friends beneath the sky
+Hearts so big, they reach up high
+
+Whoa-oh-oh, whoa-oh-oh
+Whoa-oh-oh, let it glow!
+Whoa-oh-oh, whoa-oh-oh
+Whoa-oh-oh, let it glow!
+
+Whoa-oh-oh, I&#x27;ll be your light!
+Whoa-oh-oh, it&#x27;s gonna be all right!
+Great job, friend, you helped today
+Kind hearts chase the gray away!
+
+Whoa-oh-oh, you were kind
+Domino says, &quot;Great job, friend of mine!&quot;</pre>
+</details>
+</div>
+<div class="song" data-n="8">
+<p class="title"><span class="num">8.</span> You Go First</p>
+<audio controls preload="none" src="songs/you-go-first.mp3"><source src="songs/you-go-first.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">Ooh, ooh! Here comes Pip!
+Waddle, waddle, slide and spin!
+
+At the slide, the line is long
+Friends are waiting, sing along
+&quot;You go first!&quot; I say with a smile
+I can wait a little while
+
+Pip waddles over, black and white
+Happy flippers, eyes so bright!
+
+You go first! You go first!
+Being kind is the very best!
+Pip says, &quot;Great job, way to go!&quot;
+Waddle, waddle, on with the show!
+
+At the door, I hold it wide
+&quot;After you!&quot; and step aside
+Snack time comes, I wait in line
+Taking turns feels super fine
+
+Pip waddles over, black and white
+Happy flippers, eyes so bright!
+
+You go first! You go first!
+Being kind is the very best!
+Pip says, &quot;Great job, way to go!&quot;
+Waddle, waddle, on with the show!
+
+Pip stood waiting in the line
+Let a friend go first this time
+Then Pip slid down, belly flat
+&quot;Wheee! Being kind is where it&#x27;s at!&quot;
+
+Waddle left! Waddle right!
+Slide, slide, disco light!
+Waddle left! Waddle right!
+Slide, slide, disco light!
+
+You go first! You go first!
+Being kind is the very best!
+Pip says, &quot;Great job, way to go!&quot;
+Waddle, waddle, on with the show!
+
+You go first! Ooh, ooh!
+Great job being kind, it&#x27;s true!</pre>
+</details>
+</div>
+<div class="song" data-n="9">
+<p class="title"><span class="num">9.</span> Light the Way</p>
+<audio controls preload="none" src="songs/light-the-way.mp3"><source src="songs/light-the-way.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">Ooh-ooh, ooh-ooh
+Follow the light, follow the light
+
+The hall is dim, the house is still
+My friend stands by the window sill
+I take their hand and softly say
+&quot;Come with me, I know the way&quot;
+
+Flashlight pads in, calico bright
+Orange and black and patches white
+
+Follow the light, you&#x27;re not alone!
+Step by step, we&#x27;ll make it home!
+Great job helping, brave and kind
+You leave no friend behind!
+
+One small step, then one step more
+Down the hall and through the door
+Flashlight glows a gentle light
+Now the dark feels soft and bright
+
+Flashlight pads in, calico bright
+Orange and black and patches white
+
+Follow the light, you&#x27;re not alone!
+Step by step, we&#x27;ll make it home!
+Great job helping, brave and kind
+You leave no friend behind!
+
+We made it there, all safe and sound
+Flashlight purred and spun around
+My friend said, &quot;Thanks for helping me!&quot;
+Big hug, one, two, three!
+
+Whoa-oh-oh, follow the light!
+Whoa-oh-oh, shining bright!
+Whoa-oh-oh, follow the light!
+Whoa-oh-oh, shining bright!
+
+Follow the light, you&#x27;re not alone!
+Step by step, we&#x27;ll make it home!
+Great job helping, brave and kind
+You leave no friend behind!
+
+Ooh-ooh, follow the light
+Great job helping, you shine bright!</pre>
+</details>
+</div>
+</section>
+<section class="card playlist" id="pl-chores" data-playlist="chores">
+<div class="pl-head"><h2>🧹 Chore Songs <span class="count">(9)</span></h2>
+<button type="button" class="playall" data-playall="chores" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">Everyday tasks turned into happy beats.</p>
+<p class="status" data-status="chores" aria-live="polite">Tap Play all to hear all 9 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Shiny Bright Teeth</p>
+<audio controls preload="none" src="songs/06-shiny-bright-teeth.mp3"><source src="songs/06-shiny-bright-teeth.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Doo-bee-doo, doo-bee-day
+Cassie&#x27;s here to swing and play!
+
+[Verse 1]
+Fluffy fur of bluey gray
+Cassandra purrs, &quot;Let&#x27;s start the day!&quot;
+Grab your brush and squeeze the paste
+Just a dab, don&#x27;t let it waste
+
+[Chorus]
+Shiny, shiny bright teeth!
+Shiny, shiny bright teeth!
+Brush up top and down below
+Cassie cheers, &quot;Way to go!&quot;
+Shiny, shiny bright teeth!
+Great job, your smile&#x27;s a treat!
+
+[Verse 2]
+Tiny circles, front and back
+Every tooth, stay on track
+Count to ten and swish it out
+Catsandra gives a happy shout!
+
+[Chorus]
+Shiny, shiny bright teeth!
+Shiny, shiny bright teeth!
+Brush up top and down below
+Cassie cheers, &quot;Way to go!&quot;
+Shiny, shiny bright teeth!
+Great job, your smile&#x27;s a treat!
+
+[Bridge]
+Cassie has her own website
+Lots of fans think she&#x27;s just right
+But today the star is you
+Shiny teeth, so clean and new!
+
+[Scat Break]
+Brush-a-bop, swish-a-bop, doo-wah-dee
+Shiny teeth for you and me!
+Brush-a-bop, swish-a-bop, doo-wah-day
+Cassie says, &quot;Hip, hip, hooray!&quot;
+
+[Final Chorus]
+Shiny, shiny bright teeth!
+Shiny, shiny bright teeth!
+Brush up top and down below
+Cassie cheers, &quot;Way to go!&quot;
+Shiny, shiny bright teeth!
+Great job, your smile&#x27;s a treat!
+
+[Outro]
+Cassie purrs, &quot;You did great!&quot;
+Shiny teeth, let&#x27;s celebrate!
+</pre>
+</details>
+</div>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> Mama&#x27;s Big Helper</p>
+<audio controls preload="none" src="songs/07-mamas-big-helper.mp3"><source src="songs/07-mamas-big-helper.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Soft and slow, here we go
+Here comes Rory, nice and low
+
+[Verse 1]
+Mama had her hands full
+With the baby in her arms
+So I grabbed a clean new diaper
+And I sang to keep him calm
+Rory padded in so softly
+So gentle and so bright
+He purred, &quot;Great job, big brother!
+You&#x27;re helping Mama right!&quot;
+
+[Pre-Chorus]
+Little hands can do big things
+Big hearts can carry more
+
+[Chorus]
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too
+Holding hands and drying tears
+There&#x27;s nothing you can&#x27;t do
+When the house gets loud and busy
+You&#x27;re the one who comes on through
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too!
+
+[Verse 2]
+My little brother stumbled
+And he bumped his little knee
+I gave him a big hug
+And said, &quot;Come sit here with me&quot;
+I read him his favorite story
+&#x27;Til he smiled from ear to ear
+Rory gave a happy purr
+The sweetest sound to hear
+
+[Pre-Chorus]
+Little hands can do big things
+Big hearts can carry more
+
+[Chorus]
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too
+Holding hands and drying tears
+There&#x27;s nothing you can&#x27;t do
+When the house gets loud and busy
+You&#x27;re the one who comes on through
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too!
+
+[Bridge]
+At the end of a long, long day
+Mama tucked me in so tight
+She said, &quot;Thank you for your help today,
+You made everything all right&quot;
+And Rory whispered, soft and low
+&quot;Great job, big brother, you know&quot;
+
+[Final Chorus]
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too
+Holding hands and drying tears
+There&#x27;s nothing you can&#x27;t do
+When the house gets loud and busy
+You&#x27;re the one who comes on through
+You&#x27;re Mama&#x27;s big helper
+And a great big brother too!
+
+[Outro]
+Soft and slow, here we go
+Great job, helper, way to go
+</pre>
+</details>
+</div>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> Washed Hands That Glow</p>
+<audio controls preload="none" src="songs/09-washed-hands-that-glow.mp3"><source src="songs/09-washed-hands-that-glow.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Doo-bee-doo, soft and low
+Cassie purrs, &quot;Nice and slow&quot;
+
+[Verse 1]
+Before I eat, I stop and know
+It&#x27;s washing time, then I go
+Fluffy fur of bluey gray
+Cassie says, &quot;That&#x27;s the way!&quot;
+
+[Pre-Chorus]
+Soap and water, rub, rub, rub
+Rinse them off, then dry, dry, dry!
+
+[Chorus]
+Wash, wash, hands that glow!
+Soap and water, nice and slow!
+Front and back and in between
+Cassie purrs, &quot;You&#x27;re so clean!&quot;
+
+[Verse 2]
+Count to ten, then rinse it out
+Shake, shake, shake, then dry them out
+Catsandra hums a gentle tune
+Clean hands glowing, very soon!
+
+[Pre-Chorus]
+Soap and water, rub, rub, rub
+Rinse them off, then dry, dry, dry!
+
+[Chorus]
+Wash, wash, hands that glow!
+Soap and water, nice and slow!
+Front and back and in between
+Cassie purrs, &quot;You&#x27;re so clean!&quot;
+
+[Bridge]
+I missed my thumb, then Cassie smiled
+&quot;One more rub, you&#x27;re doing great!&quot;
+I washed my thumb and dried it too
+Nu-jazz glow, from me to you!
+
+[Soft Break]
+Wash, wash, glow, glow, glow
+Nice and slow, here we go
+Wash, wash, glow, glow, glow
+Nice and slow, here we go
+
+[Final Chorus]
+Wash, wash, hands that glow!
+Soap and water, nice and slow!
+Front and back and in between
+Cassie purrs, &quot;You&#x27;re so clean!&quot;
+
+[Outro]
+Doo-bee-doo, your hands are bright
+Great job washing, you did it right!
+</pre>
+</details>
+</div>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Made My Bed</p>
+<audio controls preload="none" src="songs/11-made-my-bed.mp3"><source src="songs/11-made-my-bed.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Woo-hoo! Glitter time!
+Sparkle&#x27;s here, let&#x27;s go!
+
+[Verse 1]
+Sun is up, the sky is blue
+Got a job I&#x27;m gonna do
+Pull the sheet up, nice and tight
+Fluff my pillow, get it right
+
+[Pre-Chorus]
+Sparkle peeks in, green and bright
+Pink cheeks smiling, what a sight!
+
+[Chorus]
+Made my bed! Made my bed!
+Great job! Sparkle said
+Puff, puff, glitter in the air
+Neat and tidy everywhere!
+Made my bed! Made my bed!
+Great job! Great job! Sparkle said
+
+[Verse 2]
+Blanket flat, no bumps at all
+Teddy sitting by the wall
+Tuck the corners, one, two, three
+Look how neat my room can be!
+
+[Pre-Chorus]
+Sparkle spins and gives a cheer
+Woo-hoo! Glitter time is here!
+
+[Chorus]
+Made my bed! Made my bed!
+Great job! Sparkle said
+Puff, puff, glitter in the air
+Neat and tidy everywhere!
+Made my bed! Made my bed!
+Great job! Great job! Sparkle said
+
+[Bridge]
+Sparkle gave a happy puff
+Rainbow glitter, shiny stuff
+On my pillow, on my sheet
+Now my bed looks extra sweet!
+
+[Break]
+Hey! Ho! Bed is made!
+Hey! Ho! Great job, yay!
+Hey! Ho! Bed is made!
+Hey! Ho! Great job, yay!
+
+[Final Chorus]
+Made my bed! Made my bed!
+Great job! Sparkle said
+Puff, puff, glitter in the air
+Neat and tidy everywhere!
+Made my bed! Made my bed!
+Great job! Great job! Sparkle said
+
+[Outro]
+Woo-hoo! Glitter time!
+You did great, you shine!
+</pre>
+</details>
+</div>
+<div class="song" data-n="5">
+<p class="title"><span class="num">5.</span> Trombone Treasure Hunt</p>
+<audio controls preload="none" src="songs/14-trombone-treasure-hunt.mp3"><source src="songs/14-trombone-treasure-hunt.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Doo-bee-doo, treasure day!
+Cassie, let&#x27;s find socks today!
+
+[Verse 1]
+Socks in a basket, mixed-up bunch
+Cassie starts the treasure hunt
+&quot;Blue one, stripe one, polka dot&quot;
+Find its friend, I know the spot!
+
+[Pre-Chorus]
+Hunt and match, then stack them neat
+Treasure pairs feel extra sweet!
+
+[Chorus]
+Find the pair! Socks, hooray!
+Match them up and put away!
+Catsandra cheers, &quot;Great job, you!&quot;
+Sock-hunt treasure, two by two!
+
+[Verse 2]
+One black sock, now where&#x27;s the twin?
+Cassie grins, &quot;Look there, my friend!&quot;
+Under the chair, I find it fast
+Matching socks, the hunt is a blast!
+
+[Pre-Chorus]
+Hunt and match, then stack them neat
+Treasure pairs feel extra sweet!
+
+[Chorus]
+Find the pair! Socks, hooray!
+Match them up and put away!
+Catsandra cheers, &quot;Great job, you!&quot;
+Sock-hunt treasure, two by two!
+
+[Bridge]
+The last red sock was hard to see
+Cassie pointed, &quot;Next to me!&quot;
+I scooped it up and made the pair
+Trombone cheers filled up the air!
+
+[Trombone Break]
+Wah-wah! Find the pair!
+Wah-wah! Socks are there!
+Wah-wah! Find the pair!
+Wah-wah! Socks are there!
+
+[Final Chorus]
+Find the pair! Socks, hooray!
+Match them up and put away!
+Catsandra cheers, &quot;Great job, you!&quot;
+Sock-hunt treasure, two by two!
+
+[Outro]
+Doo-bee-doo, the hunt is done!
+Great job, matcher, you&#x27;re the one!
+</pre>
+</details>
+</div>
+<div class="song" data-n="6">
+<p class="title"><span class="num">6.</span> Feed the Hound</p>
+<audio controls preload="none" src="songs/15-feed-the-hound.mp3"><source src="songs/15-feed-the-hound.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Yee-haw! Here comes Wags!
+Stomp, clap, let&#x27;s go!
+
+[Verse 1]
+Sun comes up over the yard
+Hound dog&#x27;s waitin&#x27;, lookin&#x27; hard
+Floppy ears and a waggin&#x27; tail
+Hungry pup gives a happy wail
+Grab the scoop and fill the bowl
+Fresh cool water, here we go!
+
+[Chorus]
+Stomp and clap, feed the hound!
+Best helper in this town!
+Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
+Great job feedin&#x27; the dog today!
+
+[Verse 2]
+Set it down, nice and slow
+Hound dog&#x27;s waggin&#x27; to and fro
+Crunch and munch, a yummy meal
+That&#x27;s how happy helpers feel!
+
+[Chorus]
+Stomp and clap, feed the hound!
+Best helper in this town!
+Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
+Great job feedin&#x27; the dog today!
+
+[Bridge]
+Wags ran circles in the yard
+Hound dog did a happy romp
+Round and round the two of them ran
+That hound dog&#x27;s a great big fan!
+
+[Stomp Break]
+Stomp, clap! Stomp, clap!
+Stomp, clap! Yee-haw!
+
+[Final Chorus]
+Stomp and clap, feed the hound!
+Best helper in this town!
+Wags is cheerin&#x27;, &quot;Yee-haw, yay!&quot;
+Great job feedin&#x27; the dog today!
+
+[Outro]
+Stomp, clap, yee-haw!
+Great job, partner, way to go!
+</pre>
+</details>
+</div>
+<div class="song" data-n="7">
+<p class="title"><span class="num">7.</span> Get Dressed</p>
+<audio controls preload="none" src="songs/16-get-dressed.mp3"><source src="songs/16-get-dressed.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Vamos! Hurry, let&#x27;s go!
+Pongo&#x27;s here, get dressed, olé!
+
+[Verse 1]
+Sun is up, the clothes are there
+Shirt goes on with extra care
+Pongo calls, &quot;Vamos, let&#x27;s go!&quot;
+&quot;Pants on next, now here we go!&quot;
+
+[Pre-Chorus]
+Button, zipper, one, two, three
+Uno, dos, tres, wait and see!
+
+[Chorus]
+Shirt, pants, shoes, let&#x27;s go!
+Dressed so fast, from head to toe!
+Great job, great job, look at you!
+Pongo cheers, &quot;Olé, you too!&quot;
+
+[Verse 2]
+Left shoe, right shoe, tie them tight
+Pongo claps, &quot;You&#x27;re doing it right!&quot;
+&quot;Vamos! Hurry!&quot; Pongo sings
+Dressed and ready for all the things!
+
+[Pre-Chorus]
+Button, zipper, one, two, three
+Uno, dos, tres, wait and see!
+
+[Chorus]
+Shirt, pants, shoes, let&#x27;s go!
+Dressed so fast, from head to toe!
+Great job, great job, look at you!
+Pongo cheers, &quot;Olé, you too!&quot;
+
+[Bridge]
+My shirt was backward, then I laughed
+Pongo giggled, &quot;Flip it fast!&quot;
+I turned it around and slipped on shoes
+Dressed in rhythm, that&#x27;s big news!
+
+[Dance Break]
+Shirt! Pants! Shoes! Let&#x27;s go!
+Vamos, olé, and head to toe!
+Shirt! Pants! Shoes! Let&#x27;s go!
+Vamos, olé, and head to toe!
+
+[Final Chorus]
+Shirt, pants, shoes, let&#x27;s go!
+Dressed so fast, from head to toe!
+Great job, great job, look at you!
+Pongo cheers, &quot;Olé, you too!&quot;
+
+[Outro]
+Vamos! Get dressed, olé!
+Great job getting dressed today!
+</pre>
+</details>
+</div>
+<div class="song" data-n="8">
+<p class="title"><span class="num">8.</span> High-Five Burst</p>
+<audio controls preload="none" src="songs/17-high-five-burst.mp3"><source src="songs/17-high-five-burst.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Woo-hoo! Glitter time!
+Sparkle&#x27;s here, high five, let&#x27;s shine!
+
+[Verse 1]
+Dinner&#x27;s done, I leave my chair
+Carry my plate with extra care
+Sparkle puffs a glitter five
+&quot;To the sink, then high five!&quot;
+
+[Pre-Chorus]
+Cup and fork and plate all in
+High five ready, let&#x27;s begin!
+
+[Chorus]
+High five! High five! Plate is clear!
+Great job, helper, give a cheer!
+Woo-hoo! Glitter time!
+Up top, you did it fine!
+
+[Verse 2]
+Rinse the crumbs, then set it down
+Sparkle cheers and dances &#x27;round
+&quot;Woo-hoo! You cleared that plate!&quot;
+High five time, it feels so great!
+
+[Pre-Chorus]
+Cup and fork and plate all in
+High five ready, let&#x27;s begin!
+
+[Chorus]
+High five! High five! Plate is clear!
+Great job, helper, give a cheer!
+Woo-hoo! Glitter time!
+Up top, you did it fine!
+
+[Bridge]
+One last spoon was on the table
+Sparkle said, &quot;You can do it, you!&quot;
+I took the spoon back to the sink
+Then we high-fived, quick as a wink!
+
+[Dance Break]
+High five! High five! Plate is clear!
+Olé, burst, give a cheer!
+High five! High five! Plate is clear!
+Olé, burst, give a cheer!
+
+[Final Chorus]
+High five! High five! Plate is clear!
+Great job, helper, give a cheer!
+Woo-hoo! Glitter time!
+Up top, you did it fine!
+
+[Outro]
+Woo-hoo! Glitter time!
+Great job, high five, you shine!
+</pre>
+</details>
+</div>
+<div class="song" data-n="9">
+<p class="title"><span class="num">9.</span> Clean Room Conga</p>
+<audio controls preload="none" src="songs/18-clean-room-conga.mp3"><source src="songs/18-clean-room-conga.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Ooh, ooh! Here comes Pip!
+Waddle, waddle, conga trip!
+
+[Verse 1]
+Socks on the floor, a shirt on the chair
+Pip starts waddling here and there
+Black and white, a conga line
+&quot;Grab those clothes, it&#x27;s hamper time!&quot;
+
+[Pre-Chorus]
+Waddle, waddle, kick your feet
+Follow Pip down hamper street!
+
+[Chorus]
+Conga, conga, clothes away!
+To the hamper, hip-hooray!
+Pip says, &quot;Wheee! Great job!&quot;
+Waddle, slide, and off we go!
+
+[Verse 2]
+Pajamas, towels, one more sock
+Drop them in, tick-tock, tick-tock
+Pip belly-slides to lead the way
+Dirty clothes are put away!
+
+[Pre-Chorus]
+Waddle, waddle, kick your feet
+Follow Pip down hamper street!
+
+[Chorus]
+Conga, conga, clothes away!
+To the hamper, hip-hooray!
+Pip says, &quot;Wheee! Great job!&quot;
+Waddle, slide, and off we go!
+
+[Bridge]
+Pip peeked under the bed and grinned
+&quot;One more sock! Look what I found, friend!&quot;
+I pulled it out and joined the line
+Into the hamper, feeling fine!
+
+[Dance Break]
+Waddle left! Waddle right!
+Conga, conga, looking bright!
+Waddle left! Waddle right!
+Conga, conga, looking bright!
+
+[Final Chorus]
+Conga, conga, clothes away!
+To the hamper, hip-hooray!
+Pip says, &quot;Wheee! Great job!&quot;
+Waddle, slide, and off we go!
+
+[Outro]
+Ooh, ooh! Hamper&#x27;s full!
+Great job, helper, wonderful!
+</pre>
+</details>
+</div>
+</section>
+<section class="card playlist" id="pl-rewards" data-playlist="rewards">
+<div class="pl-head"><h2>🎁 Rewards <span class="count">(4)</span></h2>
+<button type="button" class="playall" data-playall="rewards" aria-pressed="false">▶ Play all</button></div>
+<p class="pl-desc">Fun songs for a job well done.</p>
+<p class="status" data-status="rewards" aria-live="polite">Tap Play all to hear all 4 songs in a row.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Movie Night</p>
+<audio controls preload="none" src="songs/01-movie-night.mp3"><source src="songs/01-movie-night.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Lights go low, the room gets dark
+Pip the penguin says, &quot;Let&#x27;s start!&quot;
+Grab a blanket, grab a seat
+Movie night! It&#x27;s your big treat!
+
+[Verse 1]
+You picked up your toys, every single one
+Blocks in the bin, now the job is done
+Cars on the shelf, books in a stack
+Pip gives a cheer and a happy flap!
+
+[Pre-Chorus]
+Pillows on the floor
+Popcorn in a bowl
+Shh, shh, here it goes
+Let the movie roll!
+
+[Chorus]
+Movie night! Movie night!
+Dim the lights and hold on tight!
+Toy Story, Frozen, Finding Nemo too
+Great job, buddy, this one&#x27;s for you!
+
+[Verse 2]
+Should we watch Moana sail the sea?
+The Wild Robot? Or Cars, zoom, whee!
+Zootopia, Encanto, Paddington Bear
+Pick your favorite, wave it in the air!
+
+[Pre-Chorus]
+Pillows on the floor
+Popcorn in a bowl
+Shh, shh, here it goes
+Let the movie roll!
+
+[Chorus]
+Movie night! Movie night!
+Dim the lights and hold on tight!
+Toy Story, Frozen, Finding Nemo too
+Great job, buddy, this one&#x27;s for you!
+
+[Bridge]
+The whole room is a theater now
+Pip takes a little penguin bow
+The couch is the very front row seat
+Wiggle your toes and tap your feet!
+
+[Break]
+Here it comes, up, up, up...
+Three, two, one...
+Roll the film!
+Lights! Camera! Movie night!
+
+[Final Chorus]
+Movie night! Movie night!
+Dim the lights and hold on tight!
+Toy Story, Frozen, Finding Nemo too
+Great job, buddy, this one&#x27;s for you!
+Movie night! Movie night!
+You cleaned up, and you did it right!
+Snuggle up with Pip, the show&#x27;s brand new
+Great job, buddy, this one&#x27;s for you!
+
+[Outro]
+The credits roll, the night was bright
+Great job, buddy... movie night!
+</pre>
+</details>
+</div>
+<div class="song" data-n="2">
+<p class="title"><span class="num">2.</span> Pizza Night</p>
+<audio controls preload="none" src="songs/pizza-night.mp3"><source src="songs/pizza-night.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Oven&#x27;s warm and the dough is round
+Robo&#x27;s beeping, what a sound!
+Pizza night! (Pizza night!)
+Pizza night! (Pizza night!)
+
+[Verse 1]
+You set the table, plates in a row
+Cups and napkins, ready to go
+Robo checks it, beep, beep, yes!
+Great job, buddy, you&#x27;re the best!
+
+[Pre-Chorus]
+Sauce on the dough, spin, spin, spin
+Cheese on top, now slide it in!
+Close the door and watch it glow
+Tick, tock, tick, tock, here we go!
+
+[Chorus]
+Pizza night! Get it hot!
+Cheesy, gooey, hits the spot!
+You set the table, now we eat
+Pizza night, you earned this treat!
+
+[Verse 2]
+Pick your toppings, what&#x27;ll it be?
+Peppers, olives, extra cheese!
+Robo&#x27;s dancing to the beat
+Bop, bop, bop, from head to feet!
+
+[Pre-Chorus]
+Sauce on the dough, spin, spin, spin
+Cheese on top, now slide it in!
+Close the door and watch it glow
+Tick, tock, tick, tock, here we go!
+
+[Chorus]
+Pizza night! Get it hot!
+Cheesy, gooey, hits the spot!
+You set the table, now we eat
+Pizza night, you earned this treat!
+
+[Bridge]
+Sniff, sniff, it smells so good!
+Bubbling up just like it should
+Sizzle, sizzle, crispy crust
+Waiting&#x27;s hard, but wait we must!
+
+[Break]
+Timer&#x27;s ticking, get set, get ready...
+Five! Four! Three! Two! One!
+DING!
+
+[Final Chorus]
+Pizza night! Get it hot!
+Cheesy, gooey, hits the spot!
+You set the table, now we eat
+Pizza night, you earned this treat!
+Pizza night! Grab a slice!
+Robo says, &quot;Beep, that was nice!&quot;
+Great job helping, can&#x27;t be beat
+Pizza night, you earned this treat!
+
+[Outro]
+A slice for you, a slice for me
+Great job, buddy, yum, yum, whee!</pre>
+</details>
+</div>
+<div class="song" data-n="3">
+<p class="title"><span class="num">3.</span> Royalty for the Day</p>
+<audio controls preload="none" src="songs/royalty-for-the-day.mp3"><source src="songs/royalty-for-the-day.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Kierkegaard wears a crown every day,
+But today he has one to give away!
+
+[Verse 1]
+You&#x27;re such a hard worker,
+You deserve this, it&#x27;s true!
+You did your chores with a smile,
+Great job, buddy, that&#x27;s you!
+
+[Chorus]
+Royalty for the day!
+Royalty for the day!
+You did your chores, hooray, hooray!
+Royalty for the day!
+
+[Verse 2]
+Today I pass this crown to you,
+You&#x27;ve earned it with the chores you do!
+
+[Pre-Chorus]
+Take your special seat
+At the table, come and stay!
+Everybody claps, claps and cheers!
+Hip hooray, the fun is here!
+
+[Chorus]
+Royalty for the day!
+Royalty for the day!
+You did your chores, hooray, hooray!
+Royalty for the day!
+
+[Bridge]
+Here comes the royal decree!
+Today you get to pick
+A special thing to do with your family!
+We raise a happy toast to you!
+
+[Verse 3]
+You&#x27;re kind and fair as royalty,
+You share and help so happily.
+You lead with care and a big smile,
+Kierkegaard cheers all the while!
+
+[Final Chorus]
+Royalty for the day!
+Royalty for the day!
+You did your chores, hooray, hooray!
+Royalty for the day!
+Royalty for the day!
+Kind and happy, hip hooray!
+Great job, buddy! Royalty for the day!
+
+[Outro]
+Kierkegaard smiles, the day is bright,
+Great job, buddy, royalty for the day!</pre>
+</details>
+</div>
+<div class="song" data-n="4">
+<p class="title"><span class="num">4.</span> Family Game Night</p>
+<audio controls preload="none" src="songs/family-game-night.mp3"><source src="songs/family-game-night.mp3" type="audio/mpeg"></audio>
+<details>
+<summary>Lyrics</summary>
+<pre class="lyrics">[Intro]
+Dice are ready, games stacked high,
+Pull up a chair, the fun is nigh!
+Gather round, it&#x27;s time to play,
+Game night is your treat today!
+
+[Verse 1]
+You fed the cat and made your bed,
+Dishes in the sink, toy tucked away!
+You did something great, and now it&#x27;s time
+For family game night, oh so fine!
+
+[Pre-Chorus]
+Games on the table,
+Dice in your hand,
+Pick out a game,
+Here comes the fun!
+
+[Chorus]
+Game night! Game night!
+Pick a game and play tonight!
+Laugh and cheer and sing along,
+Great job, buddy, play all night long!
+
+[Verse 2]
+Simon Says, &quot;Hands up high!&quot;
+Red Light, Green Light, go on by!
+Freeze Dance, dance, then freeze and stop!
+Hungry Hungry Hippos, chomp, chomp, chomp!
+
+[Pre-Chorus]
+Games on the table,
+Dice in your hand,
+Pick out a game,
+Here comes the fun!
+&quot;I&#x27;m never bored with board games,
+But I want to be the tiny horse!&quot;
+
+[Chorus]
+Game night! Game night!
+Pick a game and play tonight!
+Laugh and cheer and sing along,
+Great job, buddy, play all night long!
+
+[Verse 3]
+Twister, spin and stretch your hand,
+Silly poses, can you stand?
+Candy Land, down a gumdrop street,
+Lollipops are bright and sweet!
+
+[Bridge]
+Snakes and Ladders, climb up high,
+I Spy something in the sky!
+Jenga tower, block on block,
+Then it all falls down!
+
+[Break]
+Here it comes, your turn to play...
+Three, two, one...
+Let&#x27;s play!
+Ready! Set! Game night!
+
+[Final Chorus]
+Game night! Game night!
+Pick a game and play tonight!
+Laugh and cheer and sing along,
+Great job, buddy, play all night long!
+Game night! Game night!
+You did great, and you did it right!
+Play with the family, sing along,
+Great job, buddy, play all night long!
+Great job, buddy!
+
+[Outro]
+The games are done, the night was bright,
+Great job, buddy... game night!</pre>
+</details>
+</div>
+</section>
+<section class="card playlist" id="pl-more" data-playlist="more">
+<div class="pl-head"><h2>More songs <span class="count">(1)</span></h2></div>
+<p class="status">This song is on this page but not in one of the app's playlists.</p>
+<div class="song" data-n="1">
+<p class="title"><span class="num">1.</span> Whisper to Roar</p>
 <audio controls preload="none" src="songs/20-whisper-to-roar.mp3"><source src="songs/20-whisper-to-roar.mp3" type="audio/mpeg"></audio>
 <details>
 <summary>Lyrics</summary>
@@ -1357,11 +2698,114 @@ Great job being so careful!
 </pre>
 </details>
 </div>
-</div>
+</section>
 <div class="note">🔒 Great Job Buddy has <b>no ads</b>, <b>no accounts</b>, and <b>collects no data</b>. This page has no sign-up and collects no data.</div>
 <a class="btn" href="../great-job-buddy-beta/">Back to the family beta</a>
-<p class="ver">Great Job Buddy (formerly Reward Buddy) · Zyzygy, Inc.</p>
+<p class="ver">Great Job Buddy · Zyzygy, Inc.</p>
 </main>
 <div class="stripe"></div>
+
+<script>
+(function () {
+  // One "Play all" per playlist. Nothing plays until the visitor taps.
+  // When a song ends, the next song in the same playlist starts. The playlist stops after its last song.
+  // Starting another playlist, or playing any song by hand, stops the current playlist.
+  var state = null; // {pid, index, list}
+
+  function songsOf(pid) {
+    return Array.prototype.slice.call(document.querySelectorAll('[data-playlist="' + pid + '"] audio'));
+  }
+  function sectionOf(audio) {
+    return audio.closest('[data-playlist]');
+  }
+  function titleOf(audio) {
+    var t = audio.parentNode.querySelector('.title');
+    return t ? t.textContent.replace(/^\s*\d+\.\s*/, '').trim() : '';
+  }
+  function button(pid) { return document.querySelector('[data-playall="' + pid + '"]'); }
+  function status(pid) { return document.querySelector('[data-status="' + pid + '"]'); }
+  function clearNow() {
+    document.querySelectorAll('.song.now').forEach(function (s) { s.classList.remove('now'); });
+  }
+  function resetUI(pid) {
+    var b = button(pid);
+    if (b) { b.textContent = '▶ Play all'; b.setAttribute('aria-pressed', 'false'); }
+  }
+  function defaultStatus(pid) {
+    var s = status(pid);
+    if (s) s.textContent = 'Tap Play all to hear all ' + songsOf(pid).length + ' songs in a row.';
+  }
+  function stopPlaylist(message) {
+    if (!state) return;
+    var pid = state.pid;
+    state.list.forEach(function (a) { if (!a.paused) a.pause(); });
+    state = null;
+    clearNow();
+    resetUI(pid);
+    if (message) { var s = status(pid); if (s) s.textContent = message; } else { defaultStatus(pid); }
+  }
+  function pauseAllExcept(keep) {
+    document.querySelectorAll('audio').forEach(function (a) { if (a !== keep && !a.paused) a.pause(); });
+  }
+  function playAt(pid, index) {
+    var list = songsOf(pid);
+    if (index >= list.length) { finish(pid); return; }
+    state = { pid: pid, index: index, list: list };
+    var a = list[index];
+    pauseAllExcept(a);
+    clearNow();
+    a.parentNode.classList.add('now');
+    try { a.currentTime = 0; } catch (e) {}
+    var b = button(pid);
+    if (b) { b.textContent = '■ Stop'; b.setAttribute('aria-pressed', 'true'); }
+    var s = status(pid);
+    if (s) s.textContent = 'Playing ' + (index + 1) + ' of ' + list.length + ': ' + titleOf(a);
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { /* the visitor can press play on the song */ });
+  }
+  function finish(pid) {
+    state = null;
+    clearNow();
+    resetUI(pid);
+    var s = status(pid);
+    if (s) s.textContent = 'That is the end of the playlist.';
+  }
+
+  document.querySelectorAll('[data-playall]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var pid = btn.getAttribute('data-playall');
+      if (state && state.pid === pid) { stopPlaylist('Playlist stopped.'); return; }
+      if (state) stopPlaylist();
+      pauseAllExcept(null);
+      playAt(pid, 0);
+    });
+  });
+
+  document.querySelectorAll('audio').forEach(function (a) {
+    a.addEventListener('play', function () {
+      pauseAllExcept(a);
+      if (state) {
+        var cur = state.list[state.index];
+        if (cur !== a) {
+          // The visitor started a song by hand, so leave playlist mode.
+          var pid = state.pid;
+          state = null;
+          clearNow();
+          resetUI(pid);
+          defaultStatus(pid);
+        }
+      }
+    });
+    a.addEventListener('ended', function () {
+      if (!state) return;
+      if (state.list[state.index] !== a) return;
+      playAt(state.pid, state.index + 1);
+    });
+    a.addEventListener('error', function () {
+      if (state && state.list[state.index] === a) playAt(state.pid, state.index + 1);
+    });
+  });
+})();
+</script>
 </body>
 </html>
