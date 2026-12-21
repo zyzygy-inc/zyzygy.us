@@ -38,6 +38,11 @@ a{color:#3d348b}
 .song.now{background:#fff6df;border-radius:10px;padding-left:10px;padding-right:10px;outline:2px solid #f0a202}
 .jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 4px;font-family:system-ui,sans-serif}
 .jump a{background:#fff;border:2px solid #e3d9c3;border-radius:999px;padding:6px 12px;text-decoration:none;font-size:.95rem}
+.shuffle{margin:16px 0 10px;text-align:center;background:#fff8e8;border-color:#f0a202}
+.shuffle .pl-head{justify-content:center;margin-bottom:8px}
+.shuffle h2{margin:0;font-size:1.15rem}
+.shuffle .playall{min-width:210px}
+.shuffle .status{margin:8px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -47,6 +52,11 @@ a{color:#3d348b}
 <div class="stars">★ ★ ★</div>
 <h1>Dance party songs: a thank-you for testing</h1>
 <p class="intro">These are the songs from the buddies' dance party in the app, grouped into the same playlists as the app. We're sharing them here as a special thank-you for helping us test. Tap <b>Play all</b> to hear a whole playlist, one song after another, or play any song by itself. Tap Lyrics under a song to read the words.</p>
+<div class="card shuffle">
+<div class="pl-head"><h2>All songs</h2>
+<button type="button" class="playall" id="playall-random" aria-pressed="false">🔀 Play all (random)</button></div>
+<p class="status" id="playall-random-status" aria-live="polite">Tap to play all 45 songs in random order.</p>
+</div>
 <nav class="jump" aria-label="Playlists"><a href="#pl-christmas">🎄 Christmas</a><a href="#pl-hanukkah">🕎 Hanukkah</a><a href="#pl-quiet-feet">🧭 Adventure Quiet Feet</a><a href="#pl-kindness">💛 Kindness Songs</a><a href="#pl-chores">🧹 Chore Songs</a><a href="#pl-rewards">🎁 Rewards</a></nav>
 <section class="card playlist" id="pl-christmas" data-playlist="christmas">
 <div class="pl-head"><h2>🎄 Christmas <span class="count">(10)</span></h2>
@@ -2895,13 +2905,27 @@ Great job, buddy... game night!</pre>
 
 <script>
 (function () {
-  // One "Play all" per playlist. Nothing plays until the visitor taps.
-  // When a song ends, the next song in the same playlist starts. The playlist stops after its last song.
-  // Starting another playlist, or playing any song by hand, stops the current playlist.
+  // One "Play all" per playlist, plus a page-wide random Play all. Nothing plays until the visitor taps.
+  // When a song ends, the next song in the current sequence starts. Playback stops after the last song.
+  // Starting another playlist, random play-all, or playing any song by hand stops the current sequence.
   var state = null; // {pid, index, list}
+  var randomState = null; // {index, list}
 
   function songsOf(pid) {
     return Array.prototype.slice.call(document.querySelectorAll('[data-playlist="' + pid + '"] audio'));
+  }
+  function allSongs() {
+    return Array.prototype.slice.call(document.querySelectorAll('div.song audio'));
+  }
+  function shuffle(list) {
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = a[i];
+      a[i] = a[j];
+      a[j] = tmp;
+    }
+    return a;
   }
   function sectionOf(audio) {
     return audio.closest('[data-playlist]');
@@ -2912,6 +2936,8 @@ Great job, buddy... game night!</pre>
   }
   function button(pid) { return document.querySelector('[data-playall="' + pid + '"]'); }
   function status(pid) { return document.querySelector('[data-status="' + pid + '"]'); }
+  function randomButton() { return document.getElementById('playall-random'); }
+  function randomStatus() { return document.getElementById('playall-random-status'); }
   function clearNow() {
     document.querySelectorAll('.song.now').forEach(function (s) { s.classList.remove('now'); });
   }
@@ -2919,9 +2945,17 @@ Great job, buddy... game night!</pre>
     var b = button(pid);
     if (b) { b.textContent = '▶ Play all'; b.setAttribute('aria-pressed', 'false'); }
   }
+  function resetRandomUI() {
+    var b = randomButton();
+    if (b) { b.textContent = '🔀 Play all (random)'; b.setAttribute('aria-pressed', 'false'); }
+  }
   function defaultStatus(pid) {
     var s = status(pid);
     if (s) s.textContent = 'Tap Play all to hear all ' + songsOf(pid).length + ' songs in a row.';
+  }
+  function defaultRandomStatus() {
+    var s = randomStatus();
+    if (s) s.textContent = 'Tap to play all ' + allSongs().length + ' songs in random order.';
   }
   function stopPlaylist(message) {
     if (!state) return;
@@ -2931,6 +2965,14 @@ Great job, buddy... game night!</pre>
     clearNow();
     resetUI(pid);
     if (message) { var s = status(pid); if (s) s.textContent = message; } else { defaultStatus(pid); }
+  }
+  function stopRandom(message) {
+    if (!randomState) return;
+    randomState.list.forEach(function (a) { if (!a.paused) a.pause(); });
+    randomState = null;
+    clearNow();
+    resetRandomUI();
+    if (message) { var s = randomStatus(); if (s) s.textContent = message; } else { defaultRandomStatus(); }
   }
   function pauseAllExcept(keep) {
     document.querySelectorAll('audio').forEach(function (a) { if (a !== keep && !a.paused) a.pause(); });
@@ -2951,6 +2993,29 @@ Great job, buddy... game night!</pre>
     var p = a.play();
     if (p && p.catch) p.catch(function () { /* the visitor can press play on the song */ });
   }
+  function playRandomAt(index) {
+    if (!randomState) return;
+    var list = randomState.list;
+    if (index >= list.length) { finishRandom(); return; }
+    randomState.index = index;
+    var a = list[index];
+    pauseAllExcept(a);
+    clearNow();
+    a.parentNode.classList.add('now');
+    try { a.currentTime = 0; } catch (e) {}
+    var b = randomButton();
+    if (b) { b.textContent = '⏹ Stop'; b.setAttribute('aria-pressed', 'true'); }
+    var s = randomStatus();
+    if (s) s.textContent = 'Playing ' + (index + 1) + ' of ' + list.length + ' (random): ' + titleOf(a);
+    var p = a.play();
+    if (p && p.catch) p.catch(function () { /* the visitor can press play on the song */ });
+  }
+  function startRandom() {
+    var list = shuffle(allSongs());
+    if (!list.length) { defaultRandomStatus(); return; }
+    randomState = { index: 0, list: list };
+    playRandomAt(0);
+  }
   function finish(pid) {
     state = null;
     clearNow();
@@ -2958,20 +3023,47 @@ Great job, buddy... game night!</pre>
     var s = status(pid);
     if (s) s.textContent = 'That is the end of the playlist.';
   }
+  function finishRandom() {
+    randomState = null;
+    clearNow();
+    resetRandomUI();
+    var s = randomStatus();
+    if (s) s.textContent = 'That is the end of the random play-all.';
+  }
 
   document.querySelectorAll('[data-playall]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var pid = btn.getAttribute('data-playall');
       if (state && state.pid === pid) { stopPlaylist('Playlist stopped.'); return; }
+      if (randomState) stopRandom();
       if (state) stopPlaylist();
       pauseAllExcept(null);
       playAt(pid, 0);
     });
   });
 
+  var randomBtn = randomButton();
+  if (randomBtn) {
+    randomBtn.addEventListener('click', function () {
+      if (randomState) { stopRandom('Random play-all stopped.'); return; }
+      if (state) stopPlaylist();
+      pauseAllExcept(null);
+      startRandom();
+    });
+  }
+
   document.querySelectorAll('audio').forEach(function (a) {
     a.addEventListener('play', function () {
       pauseAllExcept(a);
+      if (randomState) {
+        var randomCur = randomState.list[randomState.index];
+        if (randomCur !== a) {
+          randomState = null;
+          clearNow();
+          resetRandomUI();
+          defaultRandomStatus();
+        }
+      }
       if (state) {
         var cur = state.list[state.index];
         if (cur !== a) {
@@ -2985,14 +3077,25 @@ Great job, buddy... game night!</pre>
       }
     });
     a.addEventListener('ended', function () {
+      if (randomState) {
+        if (randomState.list[randomState.index] !== a) return;
+        playRandomAt(randomState.index + 1);
+        return;
+      }
       if (!state) return;
       if (state.list[state.index] !== a) return;
       playAt(state.pid, state.index + 1);
     });
     a.addEventListener('error', function () {
+      if (randomState && randomState.list[randomState.index] === a) {
+        playRandomAt(randomState.index + 1);
+        return;
+      }
       if (state && state.list[state.index] === a) playAt(state.pid, state.index + 1);
     });
   });
+
+  defaultRandomStatus();
 })();
 </script>
 </body>
