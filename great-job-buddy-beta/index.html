@@ -13,45 +13,72 @@ h1{font-size:1.9rem;line-height:1.2;margin:.4em 0;color:#3d348b;text-align:cente
 .intro{text-align:center;font-size:1.1rem}
 .btn{display:block;margin:24px auto;padding:18px;max-width:340px;text-align:center;background:#5b4fcf;color:#fff;font:bold 1.3rem system-ui,sans-serif;border-radius:14px;text-decoration:none;box-shadow:0 4px 0 #3a3290}
 .card{background:#fff;border:2px solid #e3d9c3;border-radius:14px;padding:16px 20px;margin:18px 0}
-h2{font-size:1.25rem;color:#3d348b;margin:.2em 0 .5em}
+h2{font-size:1.35rem;color:#3d348b;margin:.2em 0 .5em}
+h3{font-size:1.1rem;color:#3d348b;margin:1em 0 .4em}
 ol,ul{padding-left:1.3em;margin:0}li{margin:.5em 0}
 .note{background:#f0eefb;border-left:5px solid #5b4fcf;padding:10px 14px;border-radius:6px;margin-top:12px;font-size:.95rem}
 .private{background:#fff8e1;border:2px solid #e0b84a;border-radius:14px;padding:14px 18px;margin:0 0 16px;font-family:system-ui,sans-serif;font-size:1rem}
 .private b{color:#3d348b}
 li small{display:block;color:#4b5563;font-size:.9rem;margin-top:4px}
-.ver{text-align:center;font-size:.8rem;color:#6b7280;margin-top:24px}
+.ver{text-align:center;font-size:.8rem;color:#4b5563;margin-top:24px}
 a{color:#3d348b}
 .btn.dark{background:#3d348b;box-shadow:0 4px 0 #2a2460;font-size:1.1rem;margin:12px auto}
 .btn.blue{background:#3d348b;box-shadow:0 4px 0 #2a2460;font-size:1.05rem;margin:10px auto;padding:14px}
+.btn.small{font-size:1.05rem;margin:10px auto;padding:14px}
 .size{display:block;font-size:.85rem;font-weight:normal}
 .hero-img{display:block;margin:12px auto;max-width:560px;width:100%;border-radius:18px}
 .update-block{border:2px dashed #5b4fcf;background:#f5f3ff;border-radius:14px;padding:14px 16px;margin:18px 0;font-family:system-ui,sans-serif;font-size:.95rem;overflow-wrap:anywhere}
 .update-block .label{display:inline-block;background:#5b4fcf;color:#fff;font-size:.7rem;font-weight:bold;letter-spacing:.04em;padding:3px 8px;border-radius:999px;margin-bottom:8px}
-.try li{list-style:none;margin:.6em 0 .6em -1.3em;padding-left:1.7em;position:relative}
-.try li:before{content:"\2610";position:absolute;left:0;color:#3d348b}
 .icon{display:block;margin:8px auto 0;width:96px;height:96px;border-radius:22px}
-.choice{display:flex;gap:10px;margin:8px 0 0;flex-wrap:wrap}
-.choice a{flex:1 1 160px;display:block;text-align:center;padding:12px 10px;border-radius:12px;text-decoration:none;font:bold 1rem system-ui,sans-serif;border:2px solid #5b4fcf}
-.choice a.ios{background:#fff;color:#3d348b}
-.choice a.and{background:#5b4fcf;color:#fff}
-.song{margin:0;padding:12px 0;border-top:1px solid #e3d9c3}
-.song:first-of-type{border-top:0;padding-top:0}
-.song .title{font-weight:bold;color:#3d348b;font-family:system-ui,sans-serif}
-.song audio{display:block;width:100%;margin-top:8px}
-.placeholder{font-size:.85rem;color:#6b7280;margin:4px 0 0;font-family:system-ui,sans-serif}
+section{scroll-margin-top:12px}
+
+/* Jump bar */
+.jump{margin:18px 0}
+.jump ul{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}
+.jump li{flex:1 1 150px;margin:0}
+.jump a{display:block;text-align:center;padding:12px 8px;border-radius:12px;border:2px solid #5b4fcf;background:#fff;color:#3d348b;text-decoration:none;font:bold .98rem system-ui,sans-serif}
+.jump a .num{display:inline-block;min-width:1.5em;height:1.5em;line-height:1.5em;border-radius:999px;background:#f0a202;color:#1f2a44;margin-right:4px}
+
+/* Device tabs */
+.tabs{display:none;gap:8px;margin:14px 0 0}
+.js .tabs{display:flex}
+.tabs button{flex:1 1 0;padding:12px 8px;border-radius:12px 12px 0 0;border:2px solid #5b4fcf;border-bottom:0;background:#f0eefb;color:#3d348b;font:bold 1.05rem system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#5b4fcf;color:#fff}
+.device{margin-top:0}
+.js .device{border-top-left-radius:0;border-top-right-radius:0}
+.device h2.device-title{font-size:1.15rem}
+.js .device h2.device-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.heads-up{background:#fff8e1;border:2px solid #e0b84a;border-radius:12px;padding:10px 14px;margin:12px 0 0;font-family:system-ui,sans-serif;font-size:.98rem}
+.heads-up p{margin:0}
+details.tech{margin:14px 0 0;border:1px solid #e3d9c3;border-radius:10px;padding:8px 12px;font-family:system-ui,sans-serif;font-size:.9rem;overflow-wrap:anywhere}
+details.tech summary{cursor:pointer;font-weight:bold;color:#3d348b}
+details.tech p{margin:8px 0 0}
+
+.guide-link{background:#f5f3ff;border:2px solid #5b4fcf}
+.bonus{background:#fff8e1;border-color:#e0b84a}
+.bonus .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.bonus .links a{flex:1 1 150px;display:block;text-align:center;padding:12px 10px;border-radius:12px;text-decoration:none;font:bold 1rem system-ui,sans-serif;border:2px solid #5b4fcf;background:#fff;color:#3d348b}
+.bonus .links a.main{background:#5b4fcf;color:#fff;flex-basis:100%}
+
+/* Keyboard focus */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #5b4fcf;outline-offset:2px}
 </style>
+<script>document.documentElement.className+=" js";</script>
 </head>
 <body>
-<div class="stripe"></div>
+<div class="stripe" aria-hidden="true"></div>
 <main>
 
-<div class="private"><b>A private family beta 💛</b><br>This is an early test version of Great Job Buddy, shared with family and invited testers only. If someone passed this page along to you and you weren't invited, we kindly ask that you please not install it. Thank you for understanding!</div>
+<div class="private"><b>A private family beta <span aria-hidden="true">💛</span></b><br>This is an early test version of Great Job Buddy, shared with family and invited testers only. If someone passed this page along to you and you weren't invited, we kindly ask that you please not install it. Thank you for understanding!</div>
 
 <img class="icon" src="gjb-icon.png" alt="Great Job Buddy app icon: a robot and a dinosaur cheering around a gold star">
-<div class="stars">★ ★ ★</div>
+<div class="stars" aria-hidden="true">★ ★ ★</div>
 <h1>Great Job Buddy family beta</h1>
 <p class="intro">Great Job Buddy is a chore chart and rewards app for families. A child picks a buddy, checks off chores, earns points and trades them for rewards. Thank you for helping us test!</p>
 <img class="hero-img" src="great-job-buddy-buddies.png" alt="Fourteen Great Job Buddy characters lined up to cheer kids on">
+
+<p class="note" style="margin-top:12px"><span aria-hidden="true">🔒</span> Great Job Buddy has <b>no ads</b>, <b>no accounts</b>, <b>collects no data</b>, and has <b>nothing to buy inside</b>. It's a paid app with everything included.</p>
 
 <div class="card">
 <h2>What you're testing</h2>
@@ -61,29 +88,36 @@ a{color:#3d348b}
 <li>An <b>Awards Wall</b> of certificates for each child.</li>
 <li>Grown-ups set up the kids, chores and rewards behind a <b>4-digit PIN</b>.</li>
 <li>Some of the monster buddies started as drawings by our 5-year-old grandson.</li>
-<li>It's a paid app with everything included. There is nothing to buy inside.</li>
-<li>No ads. No accounts. No data collection.</li>
 </ul>
 </div>
+
+<nav class="jump" aria-label="On this page">
+<ul>
+<li><a href="#install"><span class="num" aria-hidden="true">1</span>How to Install</a></li>
+<li><a href="#how-to-use"><span class="num" aria-hidden="true">2</span>How to Use</a></li>
+<li><a href="#test-feedback"><span class="num" aria-hidden="true">3</span>What to Test &amp; Feedback</a></li>
+</ul>
+</nav>
+
+<!-- ========== SECTION 1: HOW TO INSTALL ========== -->
+<section id="install" aria-labelledby="install-title">
+<h2 id="install-title">1. How to Install</h2>
 
 <!-- ========== BEGIN BUILD / VERSION BLOCK — update this whole block for each new beta ========== -->
 <div class="update-block" id="build-info">
 <span class="label">CURRENT BETA</span>
-<p style="margin:0 0 8px"><b>iOS:</b> 1.37.71 (build 71), through TestFlight. Only builds that have passed Apple's beta review appear there.</p>
-<p style="margin:0"><b>Android:</b> 1.37.71 (build 71)<br>
-<b>APK file:</b> GreatJobBuddy-1.37.71-release-MAIN-10b294bd.apk<br>
-<b>Size:</b> about 285 MB (284,635,236 bytes)<br>
-<b>SHA-256:</b> <!-- TODO: FILL VERIFIED SHA-256 OF GreatJobBuddy-1.37.71-release-MAIN-10b294bd.apk BEFORE PUBLISH -->a9d6073d961155253e44a64ef18db762b8918716fb57cc666b4aadefeff23cba</p>
+<p style="margin:0 0 8px"><b>iOS:</b> 1.37.71 (build 71), through TestFlight.</p>
+<p style="margin:0"><b>Android:</b> 1.37.71 (build 71)</p>
+</div>
+<!-- ========== END BUILD / VERSION BLOCK ========== -->
+
+<div class="tabs" role="tablist" aria-label="Choose your device">
+<button type="button" role="tab" id="tab-iphone" aria-controls="iphone" aria-selected="true" tabindex="0">iPhone / iPad</button>
+<button type="button" role="tab" id="tab-android" aria-controls="android" aria-selected="false" tabindex="-1">Android</button>
 </div>
 
-<p class="intro" style="margin-top:8px">Which do you have?</p>
-<div class="choice">
-<a class="ios" href="#iphone">iPhone or iPad</a>
-<a class="and" href="#android">Android phone or tablet</a>
-</div>
-
-<div class="card" id="iphone">
-<h2>iPhone or iPad</h2>
+<div class="card device" id="iphone" role="tabpanel" aria-labelledby="tab-iphone" tabindex="0">
+<h2 class="device-title">iPhone / iPad</h2>
 <p class="note" style="margin-top:0">Please open this page on the iPhone or iPad itself.</p>
 <p>Join through Apple's TestFlight. Install Apple's free TestFlight app first. Only builds that have passed Apple's beta review appear there.</p>
 <ol>
@@ -95,10 +129,14 @@ a{color:#3d348b}
 </ol>
 </div>
 
-<div class="card" id="android">
-<h2>Android phone or tablet</h2>
+<div class="card device" id="android" role="tabpanel" aria-labelledby="tab-android" tabindex="0">
+<h2 class="device-title">Android phone or tablet</h2>
 <p><b>Please read all the steps below before you download.</b></p>
-<a class="btn" href="https://drive.google.com/file/d/1zZplu9h6aTBvbjDNHh08yfp752dTydNB/view?usp=sharing">Download the app<span class="size">GreatJobBuddy-1.37.71-release-MAIN-10b294bd.apk · about 285 MB</span></a>
+<div class="heads-up">
+<p><b>Heads-up:</b> the download is about 285 MB, so Wi-Fi is best.</p>
+<p>Your phone or tablet may ask you to allow installs from your browser. The steps below walk you through it.</p>
+</div>
+<a class="btn" href="https://drive.google.com/file/d/1zZplu9h6aTBvbjDNHh08yfp752dTydNB/view?usp=sharing">Download the app<span class="size">about 285 MB</span></a>
 <ol>
 <li>Tap the <b>Download the app</b> button above.</li>
 <li>Open the downloaded app file. Tap the download notification, or find it in your <b>Files</b> or <b>Downloads</b> app.</li>
@@ -106,82 +144,123 @@ a{color:#3d348b}
 <li>Switch on <b>Allow from this source</b>.</li>
 <li>Tap the <b>back arrow</b>.</li>
 <li>Tap <b>Install</b>.<small>If Google Play Protect shows a warning, tap <b>More details</b>, then <b>Install anyway</b>. This happens because it's a test version.</small></li>
-<li>Tap <b>Open</b>. That's it! 🎉</li>
+<li>Tap <b>Open</b>. That's it! <span aria-hidden="true">🎉</span></li>
 <li><i>Optional:</i> you can switch the "Allow from this source" setting back off afterward.</li>
 </ol>
 <p class="note">Note: on older Android versions, you may instead find this under Settings, Security, Unknown sources.</p>
+<details class="tech">
+<summary>Technical build details</summary>
+<p><b>APK file:</b> GreatJobBuddy-1.37.71-release-MAIN-10b294bd.apk<br>
+<b>Size:</b> 284,635,236 bytes (about 285 MB)<br>
+<b>SHA-256:</b> a9d6073d961155253e44a64ef18db762b8918716fb57cc666b4aadefeff23cba</p>
+</details>
 </div>
+</section>
 
-<div class="card" id="songs">
-<h2>Dance party songs: a thank-you for testing</h2>
-<p>These are the songs from the buddies' dance party in the app. We're sharing them here as a special thank-you for helping us test.</p>
-<p>As another thank-you, we'll give you a code to get Great Job Buddy for free when it comes to the App Store and Google Play.</p>
-<p>Everything you build in the beta carries straight into the full version.</p>
-<p>Listen to all 45 songs, and read the lyrics, on the dance party songs page.</p>
-<a class="btn" href="/great-job-buddy-songs/">Open the dance party songs</a>
-
-<h3>Christmas album on Apple Music</h3>
-<p>The Christmas album <i>It's Christmas Buddies!</i> by Great Job Buddy is on Apple Music.</p>
-<p><a class="btn" href="https://music.apple.com/us/album/its-christmas-buddy/6849604573">Listen to the album on Apple Music</a></p>
+<!-- ========== SECTION 2: HOW TO USE ========== -->
+<section id="how-to-use" aria-labelledby="how-to-use-title">
+<div class="card">
+<h2 id="how-to-use-title">2. How to Use</h2>
+<p>Once the app is installed, here's a quick start for grown-ups:</p>
 <ol>
-<li><a href="https://music.apple.com/us/album/treats-for-santa/6849604573?i=6849604574">Treats for Santa</a></li>
-<li><a href="https://music.apple.com/us/album/bruces-space-christmas/6849604573?i=6849604576">Bruce's Space Christmas</a></li>
-<li><a href="https://music.apple.com/us/album/its-christmas/6849604573?i=6849604577">It's Christmas!</a></li>
-<li><a href="https://music.apple.com/us/album/santas-quiet-feet-adventure/6849604573?i=6849604578">Santa's Quiet Feet Adventure</a></li>
-<li><a href="https://music.apple.com/us/album/cookie-crew/6849604573?i=6849604579">Cookie Crew</a></li>
-<li><a href="https://music.apple.com/us/album/domino-and-flashlights-sleigh-ride/6849604573?i=6849604580">Domino and Flashlight's Sleigh Ride</a></li>
-<li><a href="https://music.apple.com/us/album/santas-jazzy-jam/6849604573?i=6849604581">Santa's Jazzy Jam</a></li>
+<li><b>Set your 4-digit grown-up PIN.</b></li>
+<li><b>Add your child and pick a buddy.</b></li>
+<li><b>Check off chores and tasks to earn points.</b></li>
+<li><b>Spend points</b> on games, rewards, and the Dance Party.</li>
 </ol>
+<p class="note"><b>Grown-up Menu tip:</b> open the grown-up menu with your PIN to customize tasks and rewards, check the grown-up notifications, and adjust settings.</p>
 
-<h3>Christmas album on Spotify</h3>
-<p>The Christmas album <i>It's Christmas Buddies!</i> by Great Job Buddy is on Spotify.</p>
-<p><a class="btn" href="https://open.spotify.com/album/1sNlIdhsakzsDmkq45lRzy">Listen to the album on Spotify</a></p>
-<ol>
-<li><a href="https://open.spotify.com/track/0bIKJgfN7t6vS4dkqW97GZ">Treats for Santa</a></li>
-<li><a href="https://open.spotify.com/track/3iGQQM2XV6i1fS8oMvMwCb">Bruce's Space Christmas</a></li>
-<li><a href="https://open.spotify.com/track/5Y3HCdoQNuMrTtyrKG5J04">It's Christmas!</a></li>
-<li><a href="https://open.spotify.com/track/5rPap1MsM0LLKYqpQCppcA">Santa's Quiet Feet Adventure</a></li>
-<li><a href="https://open.spotify.com/track/5gK4HOyVb3OGpUFc4SxU37">Cookie Crew</a></li>
-<li><a href="https://open.spotify.com/track/2F3qarSc9dyyihdtQE01Rw">Domino and Flashlight's Sleigh Ride</a></li>
-<li><a href="https://open.spotify.com/track/5oXGTPTnahDcenprmNbZ2F">Santa's Jazzy Jam</a></li>
-</ol>
+<div class="card guide-link" style="margin-bottom:0">
+<h3 style="margin-top:0">Full instructions</h3>
+<p>The user guide covers setup, chores, kindness, rewards, mini-games, Dance Party, and the grown-up area, step by step.</p>
+<a class="btn small" href="/great-job-buddy-guide/">Open the full user guide</a>
 </div>
-
-<div class="card" id="user-guide">
-<h2>User guide</h2>
-<p>Read the user guide for setup, chores, kindness, rewards, mini-games, Dance Party, and the grown-up area.</p>
-<a class="btn" href="/great-job-buddy-guide/">Open the user guide</a>
 </div>
+</section>
 
+<!-- ========== SECTION 3: WHAT TO TEST & FEEDBACK ========== -->
+<section id="test-feedback" aria-labelledby="test-feedback-title">
 <div class="card" id="things-to-try">
-<h2>Things to try</h2>
-<p>Pick a few. Tell us if anything feels confusing or broken.</p>
-<ul class="try">
+<h2 id="test-feedback-title">3. What to Test &amp; Feedback</h2>
+<p>Tell us if anything feels confusing or broken.</p>
+
+<h3>Quick checks</h3>
+<ol>
+<li><b>Setup, points and buddy.</b> Make a 4-digit PIN, add a child and pick a buddy. Then tap a chore when it's done. Was anything unclear? Do the points show up and does the buddy cheer?</li>
+<li><b>Dance Party and playlists.</b> Open the Dance Party and try playing songs, especially the playlists. Do the songs play cleanly and move from one to the next as expected?</li>
+<li><b>Grown-up menu.</b> Open the grown-up menu with your PIN and look around, including the grown-up notification area and customizing tasks. Is everything easy to find and change?</li>
+<li><b>Look for old names and buying.</b> Tell us if anything still says “Reward Buddy,” or if anything talks about buying something inside the app. There's nothing to buy inside.</li>
+</ol>
+
+<h3>More if you have time</h3>
+<ul>
 <li><b>Name and icon.</b> The app is called Great Job Buddy, with a robot and a dinosaur cheering around a gold star. Do the name and the icon look right on your phone or tablet?</li>
-<li><b>First-time setup.</b> Make a 4-digit PIN, add a child and pick a buddy. Was anything unclear?</li>
-<li><b>Finish a chore.</b> Tap a chore when it's done. Do the points show up and does the buddy cheer?</li>
 <li><b>Spend points on a reward.</b> Trade some points for a reward. Does it do what you expect?</li>
 <li><b>Play each mini-game.</b> Try all eight: Matching, Feed the Cat, Catch the Falling Stars, Coloring, Maze, Whack a Monster, Bubble Pop and Sequence. Grown-ups choose which games each child can see, so check the games are turned on first.</li>
 <li><b>Awards Wall.</b> Open the Awards Wall. Are the certificates easy to find and look at?</li>
 <li><b>Switch buddies.</b> Open Switch Buddies and pick a different buddy. Then switch back.</li>
-<li><b>Dance party and playlists.</b> Open the dance party and try playing songs, especially the playlists. Do the songs play cleanly and move from one to the next as expected?</li>
-<li><b>Grown-up menu.</b> Open the grown-up menu with your PIN and look around, including the grown-up notification area and customizing tasks. Is everything easy to find and change?</li>
-<li><b>Look for old names and buying.</b> Tell us if anything still says “Reward Buddy,” or if anything talks about buying something inside the app. There's nothing to buy inside.</li>
 </ul>
 </div>
 
-<div class="note">🔒 Great Job Buddy has <b>no ads</b>, <b>no accounts</b>, and <b>collects no data</b>.</div>
-
-<div class="card">
-<h2>Found a problem or have feedback?</h2>
-<p>Tell us what happened and which device you're using. A screenshot helps if you can.</p>
-<p>We reply within 2 business days.</p>
+<div class="card" id="feedback">
+<h3 style="margin-top:0">Found a problem or have feedback?</h3>
+<p>Please include <b>your device</b>, <b>what happened</b>, and a <b>screenshot</b> if you can.</p>
+<p>Write to <a href="mailto:support@zyzygy.us">support@zyzygy.us</a>. We reply within 2 business days.</p>
 <a class="btn dark" href="mailto:support@zyzygy.us?subject=Great%20Job%20Buddy%20beta%20feedback&amp;body=Hi%21%20Here%27s%20my%20feedback%20on%20Great%20Job%20Buddy.%0A%0AVersion%20%28iOS%20TestFlight%20or%20Android%201.37.71%29%3A%0A%0AWhat%20happened%3A%0A%0AWhich%20device%20%28for%20example%20iPhone%2C%20iPad%2C%20Samsung%20Galaxy%2C%20Pixel%2C%20Kindle%20Fire%29%3A%0A%0A%28If%20you%20can%2C%20please%20attach%20a%20screenshot.%29%0A%0AThank%20you%21">Send feedback</a>
-<p style="text-align:center;margin:0">Or write to <a href="mailto:support@zyzygy.us">support@zyzygy.us</a>.</p>
+</div>
+</section>
+
+<!-- ========== BONUS: THANK-YOU SONGS ========== -->
+<div class="card bonus" id="songs">
+<h2><span aria-hidden="true">🎵</span> A thank-you for testing</h2>
+<p>As a thank-you for helping us test, listen to the buddies' dance party songs and read the lyrics. The Christmas album <i>It's Christmas Buddies!</i> by Great Job Buddy is on Apple Music and Spotify.</p>
+<p>As another thank-you, we'll give you a code to get Great Job Buddy for free when it comes to the App Store and Google Play. Everything you build in the beta carries straight into the full version.</p>
+<div class="links">
+<a class="main" href="/great-job-buddy-songs/">Open the dance party songs (all 45)</a>
+<a href="https://music.apple.com/us/album/its-christmas-buddy/6849604573">Christmas album on Apple Music</a>
+<a href="https://open.spotify.com/album/1sNlIdhsakzsDmkq45lRzy">Christmas album on Spotify</a>
+</div>
 </div>
 
 <p class="ver">iOS 1.37.71 (build 71, TestFlight) · Android 1.37.71 (build 71) · Great Job Buddy · Zyzygy, Inc.</p>
 </main>
-<div class="stripe"></div>
+<div class="stripe" aria-hidden="true"></div>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+  function panelOf(tab) { return document.getElementById(tab.getAttribute('aria-controls')); }
+  function select(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var p = panelOf(t);
+      if (p) p.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); select(next, true); }
+    });
+  });
+  function fromHash() {
+    var h = location.hash.replace('#', '');
+    var t = tabs.filter(function (x) { return x.getAttribute('aria-controls') === h; })[0];
+    if (t) { select(t, false); return true; }
+    return false;
+  }
+  if (!fromHash()) select(tabs[0], false);
+  window.addEventListener('hashchange', fromHash);
+})();
+</script>
 </body>
 </html>
