@@ -53,11 +53,11 @@ a{color:#3d348b}
 <img class="icon" src="gjb-icon.png" alt="Great Job Buddy app icon: a robot and a dinosaur cheering around a gold star">
 <div class="stars">★ ★ ★</div>
 <h1>Dance party songs: a thank-you for testing</h1>
-<p class="intro">These are the songs from the buddies' dance party in the app, grouped into the same playlists as the app. We're sharing them here as a special thank-you for helping us test. Tap <b>Play all</b> to hear a whole playlist, one song after another, or play any song by itself. Tap Lyrics under a song to read the words.</p>
+<p class="intro">Thank you for helping us test Great Job Buddy! Every song from the buddies' dance party is right here, grouped into the same playlists you'll find in the app. Hit <b>Play all (random)</b> to shuffle all 45 songs, pick a playlist to listen straight through, or play any favorite on its own. Tap <b>Lyrics</b> under any song to sing along.</p>
 <div class="card shuffle">
 <div class="pl-head"><h2>All songs</h2>
 <button type="button" class="playall" id="playall-random" aria-pressed="false">🔀 Play all (random)</button></div>
-<p class="status" id="playall-random-status" aria-live="polite">Tap to play all 45 songs in random order.</p>
+<p class="status" id="playall-random-status" aria-live="polite">Shuffle all 45 songs across every playlist.</p>
 </div>
 <nav class="jump" aria-label="Playlists"><a href="#pl-christmas">🎄 Christmas</a><a href="#pl-hanukkah">🕎 Hanukkah</a><a href="#pl-quiet-feet">🧭 Adventure Quiet Feet</a><a href="#pl-kindness">💛 Kindness Songs</a><a href="#pl-chores">🧹 Chore Songs</a><a href="#pl-rewards">🎁 Rewards</a></nav>
 <section class="card playlist" id="pl-christmas" data-playlist="christmas">
@@ -2962,7 +2962,7 @@ Great job, buddy... game night!</pre>
   }
   function defaultRandomStatus() {
     var s = randomStatus();
-    if (s) s.textContent = 'Tap to play all ' + allSongs().length + ' songs in random order.';
+    if (s) s.textContent = 'Shuffle all ' + allSongs().length + ' songs across every playlist.';
   }
   function stopPlaylist(message) {
     if (!state) return;
